@@ -1,0 +1,2009 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Python For циклі</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Орналасу: тұтас теңіз-жасыл жоғарғы жолақ пен жабысқақ навигация, астында жарық/қараңғы мазмұн беті.
+   Түстер: теңіз-жасыл сия, шабдалы екпін, салқын сұр-жасыл фон. */
+:root {
+  --bg: #edf3f3;
+  --surface: #ffffff;
+  --surface-2: #f4f8f8;
+  --ink: #12333d;
+  --muted: #4d6a72;
+  --line: #cddddd;
+  --accent: #17586a;
+  --accent-ink: #ffffff;
+  --peach: #e9a36d;
+  --peach-ink: #7d4112;
+  --peach-soft: #fbe9db;
+  --hdr-bg: #123845;
+  --hdr-fg: #eaf4f4;
+  --hdr-muted: #9fc1c8;
+  --code-bg: #0f2b34;
+  --code-fg: #e4f0f0;
+  --code-line: #1f4753;
+  --c-kw: #f2b283;
+  --c-str: #9bdcb2;
+  --c-num: #9fd0ea;
+  --c-com: #7fa1a9;
+  --c-bi: #d3e6a3;
+  --good: #1f7a4d;
+  --good-soft: #dff3e8;
+  --bad: #b73325;
+  --bad-soft: #fbe3df;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1d24; --surface: #11303a; --surface-2: #0e2830; --ink: #e3eeee; --muted: #9bb5bb;
+    --line: #23454f; --accent: #6cc3d3; --accent-ink: #072229; --peach: #f0b184; --peach-ink: #f4c19b;
+    --peach-soft: #3a2c25; --hdr-bg: #08181e; --hdr-fg: #e3eeee; --hdr-muted: #86a7ae;
+    --code-bg: #07161b; --code-line: #1b3d47;
+    --good: #5fcf95; --good-soft: #14382a; --bad: #ff8d7d; --bad-soft: #43201c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a1d24; --surface: #11303a; --surface-2: #0e2830; --ink: #e3eeee; --muted: #9bb5bb;
+  --line: #23454f; --accent: #6cc3d3; --accent-ink: #072229; --peach: #f0b184; --peach-ink: #f4c19b;
+  --peach-soft: #3a2c25; --hdr-bg: #08181e; --hdr-fg: #e3eeee; --hdr-muted: #86a7ae;
+  --code-bg: #07161b; --code-line: #1b3d47;
+  --good: #5fcf95; --good-soft: #14382a; --bad: #ff8d7d; --bad-soft: #43201c;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font); font-size: 16px; line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  background: var(--hdr-bg); z-index: 10;
+}
+.wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: var(--accent); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--peach); outline-offset: 2px; border-radius: 4px; }
+
+/* ---- Жоғарғы жолақ ---- */
+.top {
+  background: var(--hdr-bg); color: var(--hdr-fg);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 22px);
+}
+.top-in { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; padding-block: 0 18px; }
+.brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.brand svg { flex: none; }
+.brand h1 { font-size: clamp(1.4rem, 4.6vw, 2rem); font-weight: 800; }
+.brand p { color: var(--hdr-muted); font-size: 0.9rem; margin-top: 2px; }
+.stats { display: flex; gap: 10px; flex-wrap: wrap; }
+.stat {
+  border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 5px 14px;
+  font-size: 0.88rem; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.stat b { color: var(--peach); font-weight: 700; }
+.theme-btn {
+  background: transparent; border: 1px solid rgba(255,255,255,.22); color: var(--hdr-fg);
+  border-radius: 999px; padding: 5px 14px; font-size: 0.88rem;
+}
+.theme-btn:hover { border-color: var(--peach); }
+
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--hdr-bg); border-top: 1px solid rgba(255,255,255,.1); }
+.nav-in { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.nav-in::-webkit-scrollbar { display: none; }
+.tab {
+  background: none; border: 0; color: var(--hdr-muted); padding: 13px 14px; white-space: nowrap;
+  font-weight: 600; font-size: 0.95rem; border-bottom: 3px solid transparent; min-height: 48px;
+}
+.tab:hover { color: var(--hdr-fg); }
+.tab[aria-selected="true"] { color: var(--hdr-fg); border-bottom-color: var(--peach); }
+
+/* ---- Мазмұн ---- */
+main { padding-block: 28px 56px; }
+.panel[hidden] { display: none; }
+.kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--peach-ink); }
+.lead { color: var(--muted); max-width: 66ch; margin-top: 8px; }
+.sec-head { display: grid; gap: 4px; margin-bottom: 22px; }
+.sec-head h2 { font-size: clamp(1.45rem, 4.4vw, 2rem); }
+
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+.toc button {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; font-size: 0.9rem;
+}
+.toc button:hover { border-color: var(--accent); color: var(--accent); }
+
+.lesson { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; margin-bottom: 18px; scroll-margin-top: calc(70px + env(safe-area-inset-top, 0px)); }
+.lesson h3 { font-size: 1.3rem; margin-bottom: 12px; }
+.lesson h4 { font-size: 1.02rem; margin: 18px 0 6px; }
+.lesson p { max-width: 70ch; margin-top: 10px; }
+.lesson p:first-of-type { margin-top: 0; }
+.lesson ul, .lesson ol { margin: 10px 0 0; padding-left: 22px; max-width: 70ch; }
+.lesson li { margin-top: 4px; }
+.def { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; margin-top: 12px; max-width: 70ch; }
+.def b { color: var(--accent); }
+code.i { font-family: var(--mono); font-size: 0.9em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; }
+
+.note { background: var(--peach-soft); border-radius: 8px; padding: 12px 16px; margin-top: 14px; max-width: 70ch; }
+.note strong { color: var(--peach-ink); display: block; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+
+.tbl-wrap { overflow-x: auto; margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th { background: var(--hdr-bg); color: var(--hdr-fg); text-align: left; padding: 9px 14px; font-weight: 600; white-space: nowrap; }
+td { padding: 8px 14px; border-top: 1px solid var(--line); white-space: nowrap; }
+td code, th code { font-family: var(--mono); }
+.ok { color: var(--good); font-weight: 700; }
+.no { color: var(--bad); font-weight: 700; }
+
+.codeblock { margin-top: 14px; border-radius: 8px; overflow: hidden; background: var(--code-bg); }
+.codeblock .bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 8px 6px 14px; border-bottom: 1px solid var(--code-line); color: var(--c-com); font-size: 0.78rem; }
+.codeblock pre { margin: 0; padding: 14px; overflow-x: auto; color: var(--code-fg); font: 0.9rem/1.65 var(--mono); tab-size: 4; }
+.k { color: var(--c-kw); font-weight: 600; } .s { color: var(--c-str); } .n { color: var(--c-num); } .c { color: var(--c-com); font-style: italic; } .b { color: var(--c-bi); }
+.mini { background: transparent; color: var(--code-fg); border: 1px solid var(--code-line); border-radius: 6px; padding: 4px 10px; font-size: 0.8rem; white-space: nowrap; }
+.mini:hover { border-color: var(--peach); color: var(--c-kw); }
+
+.flows { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
+.flow { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+.flow figcaption { font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.flow svg { width: 100%; height: auto; display: block; }
+.flow .shape { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
+.flow .dia { fill: var(--peach-soft); stroke: var(--ink); stroke-width: 1.5; }
+.flow line, .flow path.ln { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+.flow .arr { fill: var(--ink); }
+.flow text { fill: var(--ink); font: 600 12px var(--font); text-anchor: middle; }
+.flow text.lbl { font-weight: 500; fill: var(--muted); }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; }
+.prio { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; counter-reset: p; max-width: 520px; }
+.prio li { position: relative; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px 8px 40px; margin: 0; counter-increment: p; overflow-wrap: anywhere; }
+.prio li::before { content: counter(p); position: absolute; left: 14px; font-weight: 800; color: var(--peach-ink); font-variant-numeric: tabular-nums; }
+
+/* Ақиқат кестесі виджеті */
+.tt { margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 14px; background: var(--surface-2); }
+.tt-ctl { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+.tog { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { background: var(--surface); border: 0; padding: 7px 14px; font-family: var(--mono); font-size: 0.88rem; min-height: 38px; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.tt-res { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.res { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 8px 12px; font-family: var(--mono); font-size: 0.9rem; }
+.res b { margin-left: 6px; }
+.res .t { color: var(--good); } .res .f { color: var(--bad); }
+tr.hit td { background: var(--peach-soft); font-weight: 700; }
+
+/* ---- Батырмалар, өрістер ---- */
+.btn { border: 1px solid transparent; border-radius: 8px; padding: 9px 18px; font-weight: 700; min-height: 42px; }
+.btn.pri { background: var(--accent); color: var(--accent-ink); }
+.btn.pri:hover { filter: brightness(1.1); }
+.btn.sec { background: var(--surface); border-color: var(--line); color: var(--ink); }
+.btn.sec:hover { border-color: var(--accent); color: var(--accent); }
+.btn:disabled { opacity: .5; cursor: default; }
+
+.ide { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 800px) { .ide { grid-template-columns: minmax(0, 1fr); } }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; min-width: 0; }
+.box > header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+textarea.code {
+  display: block; width: 100%; border: 0; resize: vertical; background: var(--code-bg); color: var(--code-fg);
+  font: 0.93rem/1.65 var(--mono); padding: 14px; min-height: 250px; tab-size: 4; white-space: pre; overflow: auto; caret-color: var(--peach);
+}
+textarea.code:focus { outline: none; box-shadow: inset 0 0 0 2px var(--peach); }
+textarea.stdin { min-height: 74px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--line); }
+.kbd { font-size: 0.8rem; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
+.chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 0.88rem; font-weight: 600; }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+pre.console { margin: 0; padding: 14px; min-height: 90px; background: var(--code-bg); color: var(--code-fg); font: 0.9rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+pre.console .echo { color: var(--c-str); }
+.empty { color: var(--c-com); font-style: italic; }
+.errbox { margin: 12px 14px 0; border: 1px solid var(--bad); background: var(--bad-soft); border-radius: 8px; padding: 12px 14px; font-size: 0.92rem; }
+.errbox code { font-family: var(--mono); font-weight: 700; color: var(--bad); overflow-wrap: anywhere; }
+.errbox p + p { margin-top: 6px; }
+.sub { padding: 12px 14px; border-top: 1px solid var(--line); }
+.sub h4 { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.trace { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.trace li { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-family: var(--mono); font-size: 0.84rem; }
+.trace .ln { color: var(--muted); min-width: 4.4em; }
+.pill { font-family: var(--font); font-size: 0.74rem; font-weight: 800; border-radius: 999px; padding: 1px 9px; }
+.pill.t { background: var(--good-soft); color: var(--good); }
+.pill.f { background: var(--bad-soft); color: var(--bad); }
+.pill.e { background: var(--peach-soft); color: var(--peach-ink); }
+.vars { display: flex; flex-wrap: wrap; gap: 8px; }
+.var { font-family: var(--mono); font-size: 0.84rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; }
+.var i { font-style: normal; color: var(--muted); margin-left: 6px; font-size: 0.75rem; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+
+/* ---- Есептер ---- */
+.tasks { display: grid; gap: 12px; }
+.task { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.task[data-done="1"] { border-color: var(--good); }
+.task-h { display: flex; align-items: center; gap: 12px; width: 100%; background: none; border: 0; padding: 14px 16px; text-align: left; min-height: 56px; }
+.task-h:hover { background: var(--surface-2); }
+.num { flex: none; width: 34px; height: 34px; border-radius: 6px; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line); font-weight: 800; font-variant-numeric: tabular-nums; }
+.task[data-done="1"] .num { background: var(--good); border-color: var(--good); color: var(--surface); }
+.task-t { flex: 1; min-width: 0; font-weight: 700; }
+.lvl { font-size: 0.74rem; font-weight: 700; border-radius: 4px; padding: 2px 8px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.task-b { padding: 4px 16px 18px; border-top: 1px solid var(--line); }
+.task-b > * + * { margin-top: 12px; }
+.task-b .stmt { margin-top: 14px; max-width: 70ch; }
+.io { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.io div { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: 0.9rem; }
+.io b { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.results { display: grid; gap: 6px; }
+.rrow { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: 0.86rem; }
+.rrow.pass { border-color: var(--good); } .rrow.fail { border-color: var(--bad); }
+.rrow pre { margin: 0; font: 0.84rem/1.45 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.rrow .k2 { color: var(--muted); font-size: 0.78rem; }
+.verdict { border-radius: 8px; padding: 10px 14px; font-weight: 700; }
+.verdict.good { background: var(--good-soft); color: var(--good); }
+.verdict.bad { background: var(--bad-soft); color: var(--bad); }
+.hintbox { background: var(--peach-soft); border-radius: 8px; padding: 10px 14px; font-size: 0.92rem; }
+
+/* ---- Тест ---- */
+.quiz { max-width: 760px; }
+.qbar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 10px 0 18px; }
+.qbar i { display: block; height: 100%; background: var(--peach); transition: width .25s; }
+.qcard { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+.qmeta { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.85rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.qtext { font-size: 1.2rem; font-weight: 700; margin: 10px 0 14px; }
+.qcard .codeblock { margin: 0 0 14px; }
+.opts { display: grid; gap: 8px; }
+.opt { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 11px 14px; min-height: 48px; display: flex; gap: 12px; align-items: baseline; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt .L { flex: none; font-weight: 800; color: var(--muted); width: 1.2em; }
+.opt.right { border-color: var(--good); background: var(--good-soft); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt code { font-family: var(--mono); }
+.expl { margin-top: 14px; background: var(--surface-2); border-radius: 8px; padding: 12px 14px; font-size: 0.95rem; }
+.qfoot { display: flex; justify-content: flex-end; margin-top: 16px; }
+.score { font-size: clamp(2.6rem, 12vw, 4rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.score small { font-size: 0.4em; color: var(--muted); font-weight: 600; }
+.review { display: grid; gap: 10px; margin-top: 18px; }
+.review div { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 0.93rem; }
+
+footer { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var(--muted); font-size: 0.88rem; }
+
+@media (max-width: 520px) {
+  .lesson { padding: 16px; }
+  .qcard { padding: 16px; }
+  .rrow { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* ---- For циклі: қосымша виджеттер ---- */
+.num-in { display: flex; align-items: center; gap: 6px; font-weight: 700; font-family: var(--mono); }
+.num-in input {
+  width: 5.4em; min-height: 40px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--surface); color: var(--ink); font: inherit; font-family: var(--mono);
+}
+.num-in input:disabled { opacity: .4; }
+.cx-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.cx { font-family: var(--mono); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; min-width: 2.4em; text-align: center; font-variant-numeric: tabular-nums; }
+.cx.more { border-style: dashed; color: var(--muted); }
+.rx-code { margin-top: 12px; font-family: var(--mono); font-weight: 700; overflow-wrap: anywhere; }
+.rx-msg { margin-top: 8px; font-size: 0.95rem; }
+.rx-msg.warn { color: var(--bad); font-weight: 700; }
+.gridtbl { width: auto; }
+.gridtbl td { text-align: right; font-family: var(--mono); padding: 5px 12px; }
+.counts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.counts span { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 0.9rem; }
+.counts b { font-variant-numeric: tabular-nums; }
+.cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
+.flow.tall svg { max-width: 340px; margin: 0 auto; }
+.loops { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.loops li { font-size: 0.86rem; display: grid; gap: 2px; }
+.loops code { font-family: var(--mono); font-weight: 700; overflow-wrap: anywhere; }
+.loops .vals { font-family: var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.cutnote { color: var(--muted); font-size: 0.8rem; margin-top: 6px; }
+pre.console { tab-size: 4; }
+.lesson table td code, .lesson table th code { white-space: pre; }
+td pre { margin: 0; font: 0.88rem/1.5 var(--mono); white-space: pre; }
+td.top { vertical-align: top; }
+</style>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="9" fill="none" stroke="#e9a36d" stroke-width="2"/><path d="M30 14a11 11 0 1 0 2 12" stroke="#e9a36d" stroke-width="2.6" fill="none" stroke-linecap="round"/><polygon points="26,8 36,13 28,19" fill="#e9a36d"/><circle cx="22" cy="22" r="3.2" fill="#e9a36d"/></svg>
+      <div>
+        <h1>Python For циклі</h1>
+        <p>Информатика: интерактивті дайындық платформасы</p>
+      </div>
+    </div>
+    <div class="stats">
+      <span class="stat">Есептер: <b id="st-tasks">0/12</b></span>
+      <span class="stat">Тест: <b id="st-quiz">0/16</b></span>
+      <button type="button" class="theme-btn" id="theme">Түс режимі</button>
+    </div>
+  </div>
+</header>
+<nav class="nav" aria-label="Бөлімдер">
+  <div class="wrap nav-in" role="tablist">
+    <button class="tab" role="tab" id="tab-konspekt" data-tab="konspekt" aria-controls="p-konspekt" aria-selected="true">Теория және конспект</button>
+    <button class="tab" role="tab" id="tab-trenazher" data-tab="trenazher" aria-controls="p-trenazher" aria-selected="false">Python тренажері</button>
+    <button class="tab" role="tab" id="tab-esepter" data-tab="esepter" aria-controls="p-esepter" aria-selected="false">Практикалық есептер</button>
+    <button class="tab" role="tab" id="tab-test" data-tab="test" aria-controls="p-test" aria-selected="false">Тест</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="panel" id="p-konspekt" role="tabpanel" aria-labelledby="tab-konspekt">
+    <div class="sec-head">
+      <span class="kicker">Информатика · Python</span>
+      <h2>For циклінің толық конспектісі</h2>
+      <p class="lead">Цикл ұғымынан бастап range(), кірістірілген циклдер, break, continue және else нұсқаулықтарына дейінгі жүйеленген материал. Әр кодты «Тренажерде ашу» батырмасымен бірден іске қосып көруге болады.</p>
+    </div>
+    <div class="toc" id="toc"></div>
+    <div id="lessons"></div>
+  </section>
+
+  <section class="panel" id="p-trenazher" role="tabpanel" aria-labelledby="tab-trenazher" hidden>
+    <div class="sec-head">
+      <span class="kicker">Тренажер</span>
+      <h2>Python кодын осында жазып, іске қосыңыз</h2>
+      <p class="lead">Код браузер ішінде орындалады. Тренажер for, while, range, break, continue, else, if, input, print, int, map операторларын түсінеді. Әр input() үшін мәнді «Кіріс деректері» өрісіне жеке жолға жазыңыз. Нәтиженің астында цикл неше қадам орындалғаны көрсетіледі.</p>
+    </div>
+    <div class="chips" id="examples" role="group" aria-label="Дайын мысалдар"></div>
+    <div class="ide">
+      <div class="box">
+        <header><span>main.py</span><span class="kbd">Tab: шегініс · Ctrl + Enter: іске қосу</span></header>
+        <textarea class="code" id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python коды"></textarea>
+        <header style="border-top:1px solid var(--line)"><span>Кіріс деректері (әр жол бір input())</span></header>
+        <textarea class="code stdin" id="stdin" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Кіріс деректері"></textarea>
+        <div class="actions">
+          <button type="button" class="btn pri" id="run">Іске қосу</button>
+          <button type="button" class="btn sec" id="clear">Тазалау</button>
+        </div>
+      </div>
+      <div style="display:grid;gap:16px;min-width:0">
+        <div class="box">
+          <header><span>Нәтиже</span></header>
+          <div id="out" aria-live="polite"></div>
+          <div id="run-meta"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-esepter" role="tabpanel" aria-labelledby="tab-esepter" hidden>
+    <div class="sec-head">
+      <span class="kicker">Практика</span>
+      <h2>Практикалық есептер</h2>
+      <p class="lead">Шартты оқып, Python кодын жазыңыз. Жүйе кодыңызды бірнеше кіріс мәнімен іске қосып, нәтижені автоматты тексереді.</p>
+    </div>
+    <div class="chips" id="lvl" role="group" aria-label="Деңгей">
+      <button type="button" class="chip" data-lvl="all" aria-pressed="true">Барлығы (12)</button>
+      <button type="button" class="chip" data-lvl="Бастапқы" aria-pressed="false">Бастапқы</button>
+      <button type="button" class="chip" data-lvl="Орташа" aria-pressed="false">Орташа</button>
+      <button type="button" class="chip" data-lvl="Күрделі" aria-pressed="false">Күрделі</button>
+    </div>
+    <div class="tasks" id="tasks"></div>
+  </section>
+
+  <section class="panel" id="p-test" role="tabpanel" aria-labelledby="tab-test" hidden>
+    <div class="sec-head">
+      <span class="kicker">Білімді тексеру</span>
+      <h2>Тест / Викторина</h2>
+      <p class="lead">16 сұрақ: ұғымдар, range, кодтың нәтижесін болжау, break, continue және else. Әр жауаптан кейін түсініктеме шығады.</p>
+    </div>
+    <div class="quiz" id="quiz"></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">© 2026 Python For циклі. Python бойынша қазақ тіліндегі интерактивті оқу платформасы. Материал «Информатика. Python. For циклі» конспектісі негізінде дайындалған. Барлық код браузер ішінде орындалады, деректер сыртқа жіберілмейді.</div>
+</footer>
+<script>
+/* PyLite: Python тілінің шартты операторларға қажетті бөлігін орындайтын шағын интерпретатор */
+(function (root) {
+'use strict';
+
+class PyError extends Error {
+  constructor(type, msg, ln) { super(msg); this.pyType = type; this.ln = ln || null; }
+}
+
+class PyRange {
+  constructor(a, b, c) { this.start = a; this.stop = b; this.step = c; }
+  length() {
+    const a = this.start, b = this.stop, c = this.step;
+    if (c > 0n) return b > a ? (b - a + c - 1n) / c : 0n;
+    return a > b ? (a - b - c - 1n) / (-c) : 0n;
+  }
+}
+
+const KW = new Set(['if', 'elif', 'else', 'and', 'or', 'not', 'in', 'pass', 'for', 'while', 'break', 'continue']);
+let loopDepth = 0;
+const UNSUP = new Set(['def', 'class', 'import', 'from', 'return',
+  'try', 'except', 'lambda', 'with', 'del', 'global', 'assert', 'raise', 'yield', 'finally', 'is',
+  'as', 'async', 'await', 'nonlocal']);
+const AUG = ['+=', '-=', '*=', '/=', '%=', '//=', '**='];
+
+/* ---------- Токенизатор ---------- */
+function tokenizeLine(s, ln) {
+  const toks = [];
+  let i = 0;
+  const ops3 = ['**=', '//='];
+  const ops2 = ['==', '!=', '<=', '>=', '**', '//', '+=', '-=', '*=', '/=', '%='];
+  while (i < s.length) {
+    const c = s[i];
+    if (c === ' ' || c === '\t') { i++; continue; }
+    if (c === '#') break;
+    if (/[0-9]/.test(c) || (c === '.' && /[0-9]/.test(s[i + 1] || ''))) {
+      const m = /^(?:\d+\.\d*|\.\d+|\d+)(?:[eE][+-]?\d+)?/.exec(s.slice(i));
+      toks.push({ t: 'num', v: m[0], ln });
+      i += m[0].length;
+      if (/[\p{L}_]/u.test(s[i] || '')) throw new PyError('SyntaxError', 'invalid decimal literal', ln);
+      continue;
+    }
+    if (c === '"' || c === "'") {
+      let j = i + 1, out = '';
+      while (j < s.length && s[j] !== c) {
+        if (s[j] === '\\' && j + 1 < s.length) {
+          const n = s[j + 1];
+          out += n === 'n' ? '\n' : n === 't' ? '\t' : n;
+          j += 2;
+        } else { out += s[j]; j++; }
+      }
+      if (j >= s.length) throw new PyError('SyntaxError', 'unterminated string literal (detected at line ' + ln + ')', ln);
+      toks.push({ t: 'str', v: out, ln });
+      i = j + 1;
+      continue;
+    }
+    const m = /^[\p{L}_][\p{L}\p{N}_]*/u.exec(s.slice(i));
+    if (m) { toks.push({ t: 'name', v: m[0], ln }); i += m[0].length; continue; }
+    const t3 = s.substr(i, 3);
+    if (ops3.includes(t3)) { toks.push({ t: 'op', v: t3, ln }); i += 3; continue; }
+    const t2 = s.substr(i, 2);
+    if (ops2.includes(t2)) { toks.push({ t: 'op', v: t2, ln }); i += 2; continue; }
+    if ('+-*/%<>=(),:.[];'.includes(c)) { toks.push({ t: 'op', v: c, ln }); i++; continue; }
+    const cp = c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+    throw new PyError('SyntaxError', "invalid character '" + c + "' (U+" + cp + ")", ln);
+  }
+  return toks;
+}
+
+/* ---------- Өрнек талдағышы ---------- */
+class TP {
+  constructor(toks, ln) { this.t = toks; this.i = 0; this.ln = ln; }
+  peek(k) { return this.t[this.i + (k || 0)]; }
+  end() { return this.i >= this.t.length; }
+  isOp(v, k) { const x = this.peek(k); return !!x && x.t === 'op' && x.v === v; }
+  isKw(v, k) { const x = this.peek(k); return !!x && x.t === 'name' && x.v === v; }
+  next() { return this.t[this.i++]; }
+  syntax(msg) { throw new PyError('SyntaxError', msg || 'invalid syntax', this.ln); }
+  expectOp(v) {
+    if (!this.isOp(v)) this.syntax(v === ':' ? "expected ':'" : 'invalid syntax');
+    return this.next();
+  }
+  exprList() {
+    const first = this.expr();
+    if (!this.isOp(',')) return first;
+    const items = [first];
+    while (this.isOp(',')) {
+      this.next();
+      if (this.end() || this.isOp('=') || this.isOp(':') || this.isOp(')') || this.isOp(']')) break;
+      items.push(this.expr());
+    }
+    return { type: 'tuple', items };
+  }
+  expr() {
+    const a = this.orE();
+    if (this.isKw('if')) {
+      this.next();
+      const c = this.orE();
+      if (!this.isKw('else')) this.syntax('expected \'else\' after \'if\' expression');
+      this.next();
+      const b = this.expr();
+      return { type: 'ifexp', c, a, b };
+    }
+    return a;
+  }
+  orE() {
+    const l = this.andE();
+    if (!this.isKw('or')) return l;
+    const items = [l];
+    while (this.isKw('or')) { this.next(); items.push(this.andE()); }
+    return { type: 'or', items };
+  }
+  andE() {
+    const l = this.notE();
+    if (!this.isKw('and')) return l;
+    const items = [l];
+    while (this.isKw('and')) { this.next(); items.push(this.notE()); }
+    return { type: 'and', items };
+  }
+  notE() {
+    if (this.isKw('not')) { this.next(); return { type: 'not', e: this.notE() }; }
+    return this.cmp();
+  }
+  cmp() {
+    const first = this.arith();
+    const ops = [], rest = [];
+    for (;;) {
+      const t = this.peek();
+      if (!t) break;
+      let op = null;
+      if (t.t === 'op' && ['==', '!=', '<', '>', '<=', '>='].includes(t.v)) { op = t.v; this.next(); }
+      else if (this.isKw('in')) { op = 'in'; this.next(); }
+      else if (this.isKw('not') && this.isKw('in', 1)) { op = 'not in'; this.i += 2; }
+      else break;
+      ops.push(op);
+      rest.push(this.arith());
+    }
+    return ops.length ? { type: 'cmp', first, ops, rest } : first;
+  }
+  arith() {
+    let l = this.term();
+    while (this.isOp('+') || this.isOp('-')) {
+      const op = this.next().v;
+      l = { type: 'bin', op, l, r: this.term() };
+    }
+    return l;
+  }
+  term() {
+    let l = this.factor();
+    while (this.isOp('*') || this.isOp('/') || this.isOp('//') || this.isOp('%')) {
+      const op = this.next().v;
+      l = { type: 'bin', op, l, r: this.factor() };
+    }
+    return l;
+  }
+  factor() {
+    if (this.isOp('-') || this.isOp('+')) {
+      const op = this.next().v;
+      return { type: 'unary', op, e: this.factor() };
+    }
+    return this.power();
+  }
+  power() {
+    const base = this.postfix();
+    if (this.isOp('**')) {
+      this.next();
+      return { type: 'bin', op: '**', l: base, r: this.factor() };
+    }
+    return base;
+  }
+  postfix() {
+    let n = this.atom();
+    for (;;) {
+      if (this.isOp('(')) {
+        this.next();
+        const args = [], kw = [];
+        while (!this.isOp(')') && !this.end()) {
+          if (this.peek().t === 'name' && this.isOp('=', 1)) {
+            const k = this.next().v; this.next();
+            kw.push([k, this.expr()]);
+          } else args.push(this.expr());
+          if (this.isOp(',')) this.next(); else break;
+        }
+        if (this.isOp(')')) this.next();
+        else if (this.end()) throw new PyError('SyntaxError', "'(' was never closed", this.ln);
+        else this.syntax();
+        n = { type: 'call', func: n, args, kw };
+      } else if (this.isOp('.')) {
+        this.next();
+        const nm = this.next();
+        if (!nm || nm.t !== 'name') this.syntax();
+        n = { type: 'attr', obj: n, name: nm.v };
+      } else if (this.isOp('[')) {
+        this.next();
+        const idx = this.expr();
+        if (!this.isOp(']')) this.syntax(this.end() ? "'[' was never closed" : 'invalid syntax');
+        this.next();
+        n = { type: 'index', obj: n, idx };
+      } else break;
+    }
+    return n;
+  }
+  atom() {
+    const t = this.next();
+    if (!t) this.syntax();
+    if (t.t === 'num') {
+      const isF = /[.eE]/.test(t.v);
+      return { type: 'lit', v: isF ? Number(t.v) : BigInt(t.v) };
+    }
+    if (t.t === 'str') {
+      let s = t.v;
+      while (this.peek() && this.peek().t === 'str') s += this.next().v;
+      return { type: 'lit', v: s };
+    }
+    if (t.t === 'name') {
+      if (t.v === 'True') return { type: 'lit', v: true };
+      if (t.v === 'False') return { type: 'lit', v: false };
+      if (t.v === 'None') return { type: 'lit', v: null };
+      if (UNSUP.has(t.v)) throw new PyError('NotSupported', t.v, this.ln);
+      if (KW.has(t.v)) { this.i--; this.syntax(); }
+      return { type: 'name', v: t.v };
+    }
+    if (t.t === 'op') {
+      if (t.v === '(') {
+        if (this.isOp(')')) { this.next(); return { type: 'tuple', items: [] }; }
+        const e = this.exprList();
+        if (!this.isOp(')')) {
+          if (this.end()) throw new PyError('SyntaxError', "'(' was never closed", this.ln);
+          this.syntax();
+        }
+        this.next();
+        return e;
+      }
+      if (t.v === '[') {
+        const items = [];
+        while (!this.isOp(']') && !this.end()) {
+          items.push(this.expr());
+          if (this.isOp(',')) this.next(); else break;
+        }
+        if (!this.isOp(']')) this.syntax(this.end() ? "'[' was never closed" : 'invalid syntax');
+        this.next();
+        return { type: 'list', items };
+      }
+      if (t.v === ')') this.syntax("unmatched ')'");
+    }
+    this.i--;
+    this.syntax();
+  }
+}
+
+/* ---------- Операторлар талдағышы ---------- */
+function done(ts) {
+  if (ts.isOp(';')) ts.next();
+  if (!ts.end()) throw new PyError('SyntaxError', 'invalid syntax', ts.ln);
+}
+function checkTarget(t, ln) {
+  if (t.type === 'name') return;
+  if (t.type === 'tuple' && t.items.every(i => i.type === 'name')) return;
+  throw new PyError('SyntaxError', "cannot assign to expression here. Maybe you meant '==' instead of '='?", ln);
+}
+function parseSimple(ts, ln) {
+  const f = ts.peek();
+  if (f.t === 'name' && UNSUP.has(f.v)) throw new PyError('NotSupported', f.v, ln);
+  if (f.t === 'name' && f.v === 'pass') { ts.next(); done(ts); return { type: 'pass', ln }; }
+  if (f.t === 'name' && (f.v === 'break' || f.v === 'continue')) {
+    if (loopDepth === 0) throw new PyError('SyntaxError', "'" + f.v + "' outside loop", ln);
+    ts.next(); done(ts); return { type: f.v, ln };
+  }
+  const lhs = ts.exprList();
+  let node;
+  if (ts.isOp('=')) {
+    const targets = [lhs];
+    let value = null;
+    while (ts.isOp('=')) {
+      ts.next();
+      value = ts.exprList();
+      if (ts.isOp('=')) targets.push(value);
+    }
+    targets.forEach(t => checkTarget(t, ln));
+    node = { type: 'assign', targets, value, ln };
+  } else if (ts.peek() && ts.peek().t === 'op' && AUG.includes(ts.peek().v)) {
+    const op = ts.next().v.slice(0, -1);
+    if (lhs.type !== 'name') throw new PyError('SyntaxError', 'illegal expression for augmented assignment', ln);
+    node = { type: 'aug', name: lhs.v, op, value: ts.exprList(), ln };
+  } else {
+    if (lhs.type === 'name' && lhs.v === 'print' && !ts.end()) {
+      throw new PyError('SyntaxError', "Missing parentheses in call to 'print'. Did you mean print(...)?", ln);
+    }
+    node = { type: 'expr', e: lhs, ln };
+  }
+  done(ts);
+  return node;
+}
+function parseClause(L, pos, kind) {
+  const line = L[pos];
+  const ts = new TP(line.toks, line.ln);
+  ts.next();
+  let cond = null;
+  if (kind !== 'else') {
+    if (ts.end()) ts.syntax();
+    cond = ts.expr();
+    if (ts.isOp('=')) ts.syntax("invalid syntax. Maybe you meant '==' or ':=' instead of '='?");
+  }
+  ts.expectOp(':');
+  if (!ts.end()) {
+    const body = [parseSimple(ts, line.ln)];
+    return { cond, body, pos: pos + 1 };
+  }
+  const nx = L[pos + 1];
+  if (!nx || nx.ind <= line.ind) {
+    throw new PyError('IndentationError', "expected an indented block after '" + kind + "' statement on line " + line.ln, nx ? nx.ln : line.ln);
+  }
+  const r = parseBlock(L, pos + 1, nx.ind);
+  return { cond, body: r[0], pos: r[1] };
+}
+function parseLoopHeader(line, kind) {
+  const ts = new TP(line.toks, line.ln);
+  ts.next();
+  if (kind === 'for') {
+    const names = [];
+    for (;;) {
+      const t = ts.next();
+      if (!t || t.t !== 'name' || KW.has(t.v) || UNSUP.has(t.v) || ['True', 'False', 'None'].includes(t.v)) {
+        throw new PyError('SyntaxError', 'invalid syntax', line.ln);
+      }
+      names.push(t.v);
+      if (ts.isOp(',')) ts.next(); else break;
+    }
+    if (!ts.isKw('in')) throw new PyError('SyntaxError', "invalid syntax. Expected 'in'", line.ln);
+    ts.next();
+    if (ts.end()) ts.syntax();
+    const iter = ts.exprList();
+    ts.expectOp(':');
+    return { ts, names, iter, cond: null };
+  }
+  if (ts.end()) ts.syntax();
+  const cond = ts.expr();
+  if (ts.isOp('=')) ts.syntax("invalid syntax. Maybe you meant '==' or ':=' instead of '='?");
+  ts.expectOp(':');
+  return { ts, names: null, iter: null, cond };
+}
+function parseBodyAfterHeader(L, pos, ts, line, kind) {
+  if (!ts.end()) return { body: [parseSimple(ts, line.ln)], pos: pos + 1 };
+  const nx = L[pos + 1];
+  if (!nx || nx.ind <= line.ind) {
+    throw new PyError('IndentationError', "expected an indented block after '" + kind + "' statement on line " + line.ln, nx ? nx.ln : line.ln);
+  }
+  const r = parseBlock(L, pos + 1, nx.ind);
+  return { body: r[0], pos: r[1] };
+}
+function startsWith(line, kw) {
+  return line.toks[0].t === 'name' && line.toks[0].v === kw;
+}
+function parseBlock(L, pos, ind) {
+  const stmts = [];
+  while (pos < L.length) {
+    const ln = L[pos];
+    if (ln.ind < ind) break;
+    if (ln.ind > ind) throw new PyError('IndentationError', 'unexpected indent', ln.ln);
+    if (startsWith(ln, 'if')) {
+      const node = { type: 'if', branches: [], orelse: null, orelseLn: null, ln: ln.ln };
+      let r = parseClause(L, pos, 'if');
+      node.branches.push({ cond: r.cond, body: r.body, ln: ln.ln, src: ln.raw });
+      pos = r.pos;
+      while (pos < L.length && L[pos].ind === ind && startsWith(L[pos], 'elif')) {
+        const eln = L[pos];
+        r = parseClause(L, pos, 'elif');
+        node.branches.push({ cond: r.cond, body: r.body, ln: eln.ln, src: eln.raw });
+        pos = r.pos;
+      }
+      if (pos < L.length && L[pos].ind === ind && startsWith(L[pos], 'else')) {
+        node.orelseLn = L[pos].ln;
+        r = parseClause(L, pos, 'else');
+        node.orelse = r.body;
+        pos = r.pos;
+      }
+      stmts.push(node);
+      continue;
+    }
+    if (startsWith(ln, 'for') || startsWith(ln, 'while')) {
+      const kind = ln.toks[0].v;
+      const h = parseLoopHeader(ln, kind);
+      loopDepth++;
+      let r;
+      try { r = parseBodyAfterHeader(L, pos, h.ts, ln, kind); } finally { loopDepth--; }
+      const node = { type: kind, names: h.names, iter: h.iter, cond: h.cond, body: r.body, orelse: null, ln: ln.ln, src: ln.raw };
+      pos = r.pos;
+      if (pos < L.length && L[pos].ind === ind && startsWith(L[pos], 'else')) {
+        const e = parseClause(L, pos, 'else');
+        node.orelse = e.body;
+        pos = e.pos;
+      }
+      stmts.push(node);
+      continue;
+    }
+    if (startsWith(ln, 'elif') || startsWith(ln, 'else')) throw new PyError('SyntaxError', 'invalid syntax', ln.ln);
+    const ts = new TP(ln.toks, ln.ln);
+    stmts.push(parseSimple(ts, ln.ln));
+    pos++;
+  }
+  return [stmts, pos];
+}
+function parseProgram(src) {
+  loopDepth = 0;
+  const raw = src.replace(/\r/g, '').split('\n');
+  const L = [];
+  for (let k = 0; k < raw.length; k++) {
+    const r = raw[k];
+    const tr = r.trim();
+    if (!tr || tr[0] === '#') continue;
+    let ind = 0, p = 0;
+    while (p < r.length && (r[p] === ' ' || r[p] === '\t')) { ind += r[p] === '\t' ? 4 : 1; p++; }
+    L.push({ ind, toks: tokenizeLine(r.slice(p), k + 1), ln: k + 1, raw: tr });
+  }
+  if (!L.length) return [];
+  if (L[0].ind > 0) throw new PyError('IndentationError', 'unexpected indent', L[0].ln);
+  const r = parseBlock(L, 0, 0);
+  if (r[1] < L.length) throw new PyError('IndentationError', 'unindent does not match any outer indentation level', L[r[1]].ln);
+  return r[0];
+}
+
+/* ---------- Мәндер ---------- */
+function toNum(v) { return typeof v === 'boolean' ? (v ? 1n : 0n) : v; }
+function isNum(v) { return typeof v === 'bigint' || typeof v === 'number'; }
+function tname(v) {
+  if (v === null) return 'NoneType';
+  if (v instanceof PyRange) return 'range';
+  if (typeof v === 'bigint') return 'int';
+  if (typeof v === 'number') return 'float';
+  if (typeof v === 'string') return 'str';
+  if (typeof v === 'boolean') return 'bool';
+  if (Array.isArray(v)) return v.isTuple ? 'tuple' : 'list';
+  if (v && v.bi) return 'builtin_function_or_method';
+  return 'object';
+}
+function truthy(v) {
+  if (v === null || v === false) return false;
+  if (typeof v === 'bigint') return v !== 0n;
+  if (typeof v === 'number') return v !== 0;
+  if (typeof v === 'string') return v.length > 0;
+  if (Array.isArray(v)) return v.length > 0;
+  if (v instanceof PyRange) return v.length() > 0n;
+  return true;
+}
+function fmtFloat(x) {
+  if (Number.isNaN(x)) return 'nan';
+  if (!Number.isFinite(x)) return x > 0 ? 'inf' : '-inf';
+  if (Number.isInteger(x) && Math.abs(x) < 1e16) return (Object.is(x, -0) ? '-' : '') + Math.abs(x).toFixed(1);
+  return String(x);
+}
+function reprStr(s) {
+  const q = s.includes("'") && !s.includes('"') ? '"' : "'";
+  let r = s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/\t/g, '\\t');
+  if (q === "'") r = r.replace(/'/g, "\\'");
+  return q + r + q;
+}
+function pyRepr(v) {
+  if (typeof v === 'string') return reprStr(v);
+  if (Array.isArray(v)) {
+    const inner = v.map(pyRepr);
+    return v.isTuple ? '(' + inner.join(', ') + (v.length === 1 ? ',' : '') + ')' : '[' + inner.join(', ') + ']';
+  }
+  return pyStr(v);
+}
+function pyStr(v) {
+  if (v === null) return 'None';
+  if (v === true) return 'True';
+  if (v === false) return 'False';
+  if (typeof v === 'bigint') return v.toString();
+  if (typeof v === 'number') return fmtFloat(v);
+  if (typeof v === 'string') return v;
+  if (Array.isArray(v)) return pyRepr(v);
+  if (v instanceof PyRange) return 'range(' + v.start + ', ' + v.stop + (v.step !== 1n ? ', ' + v.step : '') + ')';
+  if (v && v.bi) return '<built-in function ' + v.name + '>';
+  return String(v);
+}
+
+function binop(op, a, b) {
+  a = toNum(a); b = toNum(b);
+  if (!isNum(a) || !isNum(b)) {
+    if (op === '+') {
+      if (typeof a === 'string' && typeof b === 'string') return a + b;
+      if (Array.isArray(a) && Array.isArray(b)) {
+        const r = a.concat(b);
+        if (a.isTuple && b.isTuple) r.isTuple = true;
+        return r;
+      }
+      if (typeof a === 'string') throw new PyError('TypeError', 'can only concatenate str (not "' + tname(b) + '") to str');
+    }
+    if (op === '*') {
+      if (typeof a === 'string' && typeof b === 'bigint') return b > 0n ? a.repeat(Number(b)) : '';
+      if (typeof b === 'string' && typeof a === 'bigint') return a > 0n ? b.repeat(Number(a)) : '';
+    }
+    throw new PyError('TypeError', "unsupported operand type(s) for " + op + ": '" + tname(a) + "' and '" + tname(b) + "'");
+  }
+  if (typeof a === 'bigint' && typeof b === 'bigint') {
+    switch (op) {
+      case '+': return a + b;
+      case '-': return a - b;
+      case '*': return a * b;
+      case '/':
+        if (b === 0n) throw new PyError('ZeroDivisionError', 'division by zero');
+        return Number(a) / Number(b);
+      case '//': {
+        if (b === 0n) throw new PyError('ZeroDivisionError', 'integer division or modulo by zero');
+        let q = a / b;
+        if (a % b !== 0n && ((a < 0n) !== (b < 0n))) q -= 1n;
+        return q;
+      }
+      case '%': {
+        if (b === 0n) throw new PyError('ZeroDivisionError', 'integer division or modulo by zero');
+        let r = a % b;
+        if (r !== 0n && ((r < 0n) !== (b < 0n))) r += b;
+        return r;
+      }
+      case '**':
+        if (b >= 0n) {
+          if (b > 100000n) throw new PyError('OverflowError', 'exponent is too large');
+          return a ** b;
+        }
+        if (a === 0n) throw new PyError('ZeroDivisionError', '0.0 cannot be raised to a negative power');
+        return Math.pow(Number(a), Number(b));
+    }
+  }
+  const x = Number(a), y = Number(b);
+  switch (op) {
+    case '+': return x + y;
+    case '-': return x - y;
+    case '*': return x * y;
+    case '/':
+      if (y === 0) throw new PyError('ZeroDivisionError', 'division by zero');
+      return x / y;
+    case '//':
+      if (y === 0) throw new PyError('ZeroDivisionError', 'float floor division by zero');
+      return Math.floor(x / y);
+    case '%':
+      if (y === 0) throw new PyError('ZeroDivisionError', 'float modulo by zero');
+      return x - Math.floor(x / y) * y;
+    case '**':
+      if (x === 0 && y < 0) throw new PyError('ZeroDivisionError', '0.0 cannot be raised to a negative power');
+      return Math.pow(x, y);
+  }
+  throw new PyError('SyntaxError', 'invalid syntax');
+}
+
+function valEq(a, b) {
+  a = toNum(a); b = toNum(b);
+  if (isNum(a) && isNum(b)) {
+    return (typeof a === 'bigint' && typeof b === 'bigint') ? a === b : Number(a) === Number(b);
+  }
+  if (Array.isArray(a) && Array.isArray(b)) return !!a.isTuple === !!b.isTuple && pyRepr(a) === pyRepr(b);
+  return a === b;
+}
+function compare(op, a, b) {
+  if (op === '==') return valEq(a, b);
+  if (op === '!=') return !valEq(a, b);
+  if (op === 'in' || op === 'not in') {
+    let r;
+    if (typeof b === 'string') {
+      if (typeof a !== 'string') throw new PyError('TypeError', "'in <string>' requires string as left operand, not " + tname(a));
+      r = b.includes(a);
+    } else if (Array.isArray(b)) r = b.some(x => valEq(x, a));
+    else throw new PyError('TypeError', "argument of type '" + tname(b) + "' is not iterable");
+    return op === 'in' ? r : !r;
+  }
+  a = toNum(a); b = toNum(b);
+  let l, r;
+  if (isNum(a) && isNum(b)) {
+    if (typeof a === 'bigint' && typeof b === 'bigint') { l = a; r = b; } else { l = Number(a); r = Number(b); }
+  } else if (typeof a === 'string' && typeof b === 'string') { l = a; r = b; }
+  else {
+    throw new PyError('TypeError', "'" + op + "' not supported between instances of '" + tname(a) + "' and '" + tname(b) + "'");
+  }
+  switch (op) {
+    case '<': return l < r;
+    case '>': return l > r;
+    case '<=': return l <= r;
+    case '>=': return l >= r;
+  }
+  return false;
+}
+
+function roundHalfEven(x) {
+  const f = Math.floor(x), d = x - f;
+  if (d < 0.5) return f;
+  if (d > 0.5) return f + 1;
+  return f % 2 === 0 ? f : f + 1;
+}
+function iterOf(v) {
+  if (v instanceof PyRange) {
+    const n = v.length();
+    if (n > 5000000n) throw new PyError('MemoryError', 'range is too large');
+    const out = [];
+    let x = v.start;
+    for (let k = 0n; k < n; k++) { out.push(x); x += v.step; }
+    return out;
+  }
+  if (typeof v === 'string') return Array.from(v);
+  if (Array.isArray(v)) return v;
+  throw new PyError('TypeError', "'" + tname(v) + "' object is not iterable");
+}
+
+/* ---------- Орындаушы ---------- */
+function makeBuiltins(ctx) {
+  const B = {};
+  const def = (name, fn) => { B[name] = { bi: true, name, fn }; };
+  const call = (f, args) => {
+    if (!f || !f.bi) throw new PyError('TypeError', "'" + tname(f) + "' object is not callable");
+    return f.fn(args, {}, ctx);
+  };
+  def('print', (args, kw) => {
+    const sep = kw.sep !== undefined ? pyStr(kw.sep) : ' ';
+    const end = kw.end !== undefined ? pyStr(kw.end) : '\n';
+    ctx.out += args.map(pyStr).join(sep) + end;
+    if (ctx.out.length > 2000000) throw new PyError('LoopLimit', 'output');
+    return null;
+  });
+  def('input', (args) => {
+    if (ctx.pos >= ctx.stdin.length) throw new PyError('EOFError', 'EOF when reading a line');
+    const line = ctx.stdin[ctx.pos++];
+    if (ctx.echo) ctx.out += (args.length ? pyStr(args[0]) : '') + line + '\n';
+    return line;
+  });
+  def('int', (args) => {
+    if (!args.length) return 0n;
+    const v = args[0];
+    if (typeof v === 'bigint') return v;
+    if (typeof v === 'boolean') return v ? 1n : 0n;
+    if (typeof v === 'number') {
+      if (!Number.isFinite(v)) throw new PyError('ValueError', 'cannot convert float ' + fmtFloat(v) + ' to integer');
+      return BigInt(Math.trunc(v));
+    }
+    if (typeof v === 'string') {
+      const s = v.trim();
+      if (/^[+-]?\d+$/.test(s)) return BigInt(s);
+      throw new PyError('ValueError', 'invalid literal for int() with base 10: ' + reprStr(v));
+    }
+    throw new PyError('TypeError', "int() argument must be a string or a real number, not '" + tname(v) + "'");
+  });
+  def('float', (args) => {
+    if (!args.length) return 0;
+    const v = toNum(args[0]);
+    if (isNum(v)) return Number(v);
+    if (typeof v === 'string') {
+      const s = v.trim();
+      if (/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(s)) return Number(s);
+      throw new PyError('ValueError', 'could not convert string to float: ' + reprStr(v));
+    }
+    throw new PyError('TypeError', "float() argument must be a string or a real number, not '" + tname(v) + "'");
+  });
+  def('str', (args) => args.length ? pyStr(args[0]) : '');
+  def('bool', (args) => args.length ? truthy(args[0]) : false);
+  def('len', (args) => {
+    const v = args[0];
+    if (typeof v === 'string') return BigInt(Array.from(v).length);
+    if (v instanceof PyRange) return v.length();
+    if (Array.isArray(v)) return BigInt(v.length);
+    throw new PyError('TypeError', "object of type '" + tname(v) + "' has no len()");
+  });
+  def('abs', (args) => {
+    const v = toNum(args[0]);
+    if (typeof v === 'bigint') return v < 0n ? -v : v;
+    if (typeof v === 'number') return Math.abs(v);
+    throw new PyError('TypeError', "bad operand type for abs(): '" + tname(v) + "'");
+  });
+  const pick = (name, sign) => def(name, (args) => {
+    const items = args.length === 1 ? iterOf(args[0]) : args;
+    if (!items.length) throw new PyError('ValueError', name + '() arg is an empty sequence');
+    let best = items[0];
+    for (let i = 1; i < items.length; i++) if (compare(sign > 0 ? '>' : '<', items[i], best)) best = items[i];
+    return best;
+  });
+  pick('max', 1); pick('min', -1);
+  def('sum', (args) => iterOf(args[0]).reduce((s, x) => binop('+', s, x), 0n));
+  def('round', (args) => {
+    const v = toNum(args[0]);
+    if (!isNum(v)) throw new PyError('TypeError', "type " + tname(v) + " doesn't define __round__ method");
+    if (args.length < 2 || args[1] === null) {
+      if (typeof v === 'bigint') return v;
+      return BigInt(roundHalfEven(v));
+    }
+    const nd = Number(toNum(args[1]));
+    if (typeof v === 'bigint') return v;
+    const f = Math.pow(10, nd);
+    return roundHalfEven(v * f) / f;
+  });
+  def('range', (args) => {
+    if (args.length < 1 || args.length > 3) throw new PyError('TypeError', 'range expected 1 to 3 arguments, got ' + args.length);
+    const ints = args.map(a => {
+      const v = toNum(a);
+      if (typeof v !== 'bigint') throw new PyError('TypeError', "'" + tname(v) + "' object cannot be interpreted as an integer");
+      return v;
+    });
+    let start = 0n, stop, step = 1n;
+    if (ints.length === 1) stop = ints[0];
+    else { start = ints[0]; stop = ints[1]; if (ints.length === 3) step = ints[2]; }
+    if (step === 0n) throw new PyError('ValueError', 'range() arg 3 must not be zero');
+    return new PyRange(start, stop, step);
+  });
+  def('list', (args) => args.length ? iterOf(args[0]).slice() : []);
+  def('map', (args) => iterOf(args[1]).map(x => call(args[0], [x])));
+  return { B, call };
+}
+
+function callMethod(obj, name, args) {
+  if (typeof obj === 'string') {
+    switch (name) {
+      case 'split': {
+        if (args.length && args[0] !== null) {
+          if (typeof args[0] !== 'string') throw new PyError('TypeError', 'must be str or None, not ' + tname(args[0]));
+          return obj.split(args[0]);
+        }
+        const t = obj.trim();
+        return t ? t.split(/\s+/) : [];
+      }
+      case 'strip': return obj.trim();
+      case 'lstrip': return obj.replace(/^\s+/, '');
+      case 'rstrip': return obj.replace(/\s+$/, '');
+      case 'lower': return obj.toLowerCase();
+      case 'upper': return obj.toUpperCase();
+      case 'isdigit': return /^\d+$/.test(obj);
+      case 'isalpha': return /^\p{L}+$/u.test(obj);
+      case 'replace': return obj.split(pyStr(args[0])).join(pyStr(args[1]));
+      case 'startswith': return obj.startsWith(pyStr(args[0]));
+      case 'endswith': return obj.endsWith(pyStr(args[0]));
+    }
+  } else if (Array.isArray(obj) && !obj.isTuple) {
+    if (name === 'append') { obj.push(args[0]); return null; }
+  }
+  throw new PyError('AttributeError', "'" + tname(obj) + "' object has no attribute '" + name + "'");
+}
+
+function interpret(stmts, ctx) {
+  const env = ctx.env;
+  const bt = makeBuiltins(ctx);
+  const B = bt.B;
+  const limitErr = () => new PyError('LoopLimit', String(ctx.maxSteps));
+  const addTrace = t => { if (ctx.trace.length < 60) ctx.trace.push(t); else ctx.traceCut = true; };
+
+  function assignTo(t, val) {
+    if (t.type === 'name') { env.set(t.v, val); return; }
+    const items = iterOfUnpack(val);
+    const n = t.items.length;
+    if (items.length < n) throw new PyError('ValueError', 'not enough values to unpack (expected ' + n + ', got ' + items.length + ')');
+    if (items.length > n) throw new PyError('ValueError', 'too many values to unpack (expected ' + n + ')');
+    t.items.forEach((it, i) => env.set(it.v, items[i]));
+  }
+  function iterOfUnpack(v) {
+    if (typeof v === 'string' || Array.isArray(v)) return iterOf(v);
+    throw new PyError('TypeError', "cannot unpack non-iterable " + tname(v) + " object");
+  }
+
+  function ev(n) {
+    switch (n.type) {
+      case 'lit': return n.v;
+      case 'name':
+        if (env.has(n.v)) return env.get(n.v);
+        if (Object.prototype.hasOwnProperty.call(B, n.v)) return B[n.v];
+        throw new PyError('NameError', "name '" + n.v + "' is not defined");
+      case 'tuple': { const r = n.items.map(ev); r.isTuple = true; return r; }
+      case 'list': return n.items.map(ev);
+      case 'ifexp': return truthy(ev(n.c)) ? ev(n.a) : ev(n.b);
+      case 'or': { let v; for (const it of n.items) { v = ev(it); if (truthy(v)) return v; } return v; }
+      case 'and': { let v; for (const it of n.items) { v = ev(it); if (!truthy(v)) return v; } return v; }
+      case 'not': return !truthy(ev(n.e));
+      case 'cmp': {
+        let l = ev(n.first);
+        for (let i = 0; i < n.ops.length; i++) {
+          const r = ev(n.rest[i]);
+          if (!compare(n.ops[i], l, r)) return false;
+          l = r;
+        }
+        return true;
+      }
+      case 'bin': return binop(n.op, ev(n.l), ev(n.r));
+      case 'unary': {
+        const v = toNum(ev(n.e));
+        if (!isNum(v)) throw new PyError('TypeError', "bad operand type for unary " + n.op + ": '" + tname(v) + "'");
+        return n.op === '-' ? -v : v;
+      }
+      case 'attr': throw new PyError('AttributeError', "'" + tname(ev(n.obj)) + "' object has no attribute '" + n.name + "'");
+      case 'index': {
+        const o = ev(n.obj);
+        let i = toNum(ev(n.idx));
+        if (typeof i !== 'bigint') throw new PyError('TypeError', 'indices must be integers, not ' + tname(i));
+        if (typeof o !== 'string' && !Array.isArray(o)) throw new PyError('TypeError', "'" + tname(o) + "' object is not subscriptable");
+        const arr = typeof o === 'string' ? Array.from(o) : o;
+        let k = Number(i);
+        if (k < 0) k += arr.length;
+        if (k < 0 || k >= arr.length) throw new PyError('IndexError', tname(o) + ' index out of range');
+        return arr[k];
+      }
+      case 'call': {
+        if (n.func.type === 'attr') {
+          const obj = ev(n.func.obj);
+          return callMethod(obj, n.func.name, n.args.map(ev));
+        }
+        const f = ev(n.func);
+        if (!f || !f.bi) throw new PyError('TypeError', "'" + tname(f) + "' object is not callable");
+        const args = n.args.map(ev);
+        const kw = {};
+        n.kw.forEach(p => { kw[p[0]] = ev(p[1]); });
+        return f.fn(args, kw, ctx);
+      }
+    }
+    throw new PyError('SyntaxError', 'invalid syntax');
+  }
+
+  function execBlock(b) { for (const s of b) { const r = exec(s); if (r) return r; } return null; }
+  function exec(s) {
+    try {
+      if (++ctx.steps > ctx.maxSteps) throw limitErr();
+      switch (s.type) {
+        case 'pass': return null;
+        case 'break': return 'break';
+        case 'continue': return 'continue';
+        case 'expr': ev(s.e); return;
+        case 'assign': {
+          const v = ev(s.value);
+          s.targets.forEach(t => assignTo(t, v));
+          return;
+        }
+        case 'aug': {
+          if (!env.has(s.name)) throw new PyError('NameError', "name '" + s.name + "' is not defined");
+          env.set(s.name, binop(s.op, env.get(s.name), ev(s.value)));
+          return;
+        }
+        case 'if': {
+          for (const b of s.branches) {
+            let r;
+            try { r = truthy(ev(b.cond)); }
+            catch (e) { if (e instanceof PyError && !e.ln) e.ln = b.ln; throw e; }
+            addTrace({ ln: b.ln, src: b.src, result: r });
+            if (r) return execBlock(b.body);
+          }
+          if (s.orelse) {
+            addTrace({ ln: s.orelseLn, src: 'else:', result: null });
+            return execBlock(s.orelse);
+          }
+          return null;
+        }
+        case 'for': {
+          const it = ev(s.iter);
+          let info = ctx.loopMap.get(s);
+          if (!info) {
+            info = { ln: s.ln, src: s.src, kind: 'for', names: s.names.join(', '), iters: 0, runs: 0, values: [] };
+            ctx.loopMap.set(s, info);
+            ctx.loops.push(info);
+          }
+          info.runs++;
+          let broke = false;
+          const one = (val) => {
+            if (++ctx.steps > ctx.maxSteps) throw limitErr();
+            if (s.names.length === 1) env.set(s.names[0], val);
+            else assignTo({ type: 'tuple', items: s.names.map(n => ({ type: 'name', v: n })) }, val);
+            info.iters++;
+            if (info.runs === 1 && info.values.length < 12) info.values.push(pyRepr(val));
+            return execBlock(s.body) === 'break';
+          };
+          if (it instanceof PyRange) {
+            const n = it.length();
+            let x = it.start;
+            for (let k = 0n; k < n; k++, x += it.step) { if (one(x)) { broke = true; break; } }
+          } else {
+            for (const v of iterOf(it)) { if (one(v)) { broke = true; break; } }
+          }
+          if (!broke && s.orelse) return execBlock(s.orelse);
+          return null;
+        }
+        case 'while': {
+          let info = ctx.loopMap.get(s);
+          if (!info) {
+            info = { ln: s.ln, src: s.src, kind: 'while', names: '', iters: 0, runs: 0, values: [] };
+            ctx.loopMap.set(s, info);
+            ctx.loops.push(info);
+          }
+          info.runs++;
+          let broke = false;
+          for (;;) {
+            let c;
+            try { c = truthy(ev(s.cond)); }
+            catch (e) { if (e instanceof PyError && !e.ln) e.ln = s.ln; throw e; }
+            if (!c) break;
+            if (++ctx.steps > ctx.maxSteps) throw limitErr();
+            info.iters++;
+            if (execBlock(s.body) === 'break') { broke = true; break; }
+          }
+          if (!broke && s.orelse) return execBlock(s.orelse);
+          return null;
+        }
+      }
+    } catch (e) {
+      if (e instanceof PyError && !e.ln) e.ln = s.ln;
+      throw e;
+    }
+  }
+  execBlock(stmts);
+}
+
+function splitLines(s) {
+  if (!s) return [];
+  const lines = s.replace(/\r/g, '').split('\n');
+  if (lines[lines.length - 1] === '') lines.pop();
+  return lines;
+}
+
+function run(src, opts) {
+  opts = opts || {};
+  const ctx = { out: '', stdin: splitLines(opts.stdin || ''), pos: 0, echo: opts.echo !== false, env: new Map(), trace: [], steps: 0, maxSteps: 400000, loops: [], loopMap: new Map(), traceCut: false };
+  let err = null;
+  try {
+    interpret(parseProgram(String(src)), ctx);
+  } catch (e) {
+    if (e instanceof PyError) err = { type: e.pyType, msg: e.message, ln: e.ln };
+    else if (e instanceof RangeError) err = { type: 'RecursionError', msg: 'maximum recursion depth exceeded', ln: null };
+    else throw e;
+  }
+  const vars = [];
+  ctx.env.forEach((v, k) => vars.push({ name: k, type: tname(v), value: pyRepr(v) }));
+  let out = ctx.out, cut = false;
+  if (out.length > 20000) { out = out.slice(0, 20000); cut = true; }
+  return { out, cut, error: err, vars, trace: ctx.trace, traceCut: ctx.traceCut, loops: ctx.loops, steps: ctx.steps };
+}
+
+const api = { run };
+root.PyLite = api;
+if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
+<script>
+const TASKS=[{"id": 1, "title": "1-ден N-ге дейін", "level": "Бастапқы", "text": "N бүтін саны берілген. 1-ден N-ге дейінгі барлық бүтін сандарды бір жолда, бос орынмен бөліп шығарыңыз.", "inp": "Бір жолда бір бүтін сан N (1 ≤ N ≤ 50).", "out": "1 2 3 ... N", "tests": [{"i": "1", "o": "1"}, {"i": "5", "o": "1 2 3 4 5"}, {"i": "10", "o": "1 2 3 4 5 6 7 8 9 10"}, {"i": "20", "o": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20"}], "solution": "n = int(input())\nfor i in range(1, n + 1):\n    print(i, end=' ')\n", "starter": "n = int(input())\n# циклді осында жазыңыз\n", "hint": "range соңғы мәнді қоспайды, сондықтан range(1, n + 1) жазыңыз. print(i, end=' ') сандарды бір жолға шығарады."}, {"id": 2, "title": "Жұп сандар", "level": "Бастапқы", "text": "N бүтін саны берілген (N ≥ 2). 2-ден N-ге дейінгі барлық жұп сандарды бір жолда шығарыңыз.", "inp": "Бір жолда бір бүтін сан N.", "out": "2 4 6 ... (N-нен аспайтын жұп сандар)", "tests": [{"i": "2", "o": "2"}, {"i": "7", "o": "2 4 6"}, {"i": "10", "o": "2 4 6 8 10"}, {"i": "15", "o": "2 4 6 8 10 12 14"}], "solution": "n = int(input())\nfor i in range(2, n + 1, 2):\n    print(i, end=' ')\n", "starter": "n = int(input())\n", "hint": "Қадамы 2 болатын range қолданыңыз: range(2, n + 1, 2)."}, {"id": 3, "title": "Кері санау", "level": "Бастапқы", "text": "N бүтін саны берілген. N-нен 1-ге дейінгі сандарды кему ретімен, бір жолда шығарыңыз.", "inp": "Бір жолда бір бүтін сан N.", "out": "N N-1 ... 2 1", "tests": [{"i": "1", "o": "1"}, {"i": "5", "o": "5 4 3 2 1"}, {"i": "10", "o": "10 9 8 7 6 5 4 3 2 1"}], "solution": "n = int(input())\nfor i in range(n, 0, -1):\n    print(i, end=' ')\n", "starter": "n = int(input())\n", "hint": "Кему үшін қадам теріс болады: range(n, 0, -1). 0 қосылмайды, сондықтан 1 шығады."}, {"id": 4, "title": "1-ден N-ге дейінгі қосынды", "level": "Бастапқы", "text": "N бүтін саны берілген. 1 + 2 + ... + N қосындысын табыңыз.", "inp": "Бір жолда бір бүтін сан N.", "out": "Бір сан: қосынды.", "tests": [{"i": "1", "o": "1"}, {"i": "5", "o": "15"}, {"i": "10", "o": "55"}, {"i": "100", "o": "5050"}], "solution": "n = int(input())\ns = 0\nfor i in range(1, n + 1):\n    s += i\nprint(s)\n", "starter": "n = int(input())\ns = 0\n", "hint": "Қосындыны цикл алдында s = 0 деп бастаңыз. Цикл ішінде s += i. print(s) циклден тыс, шегіністің сыртында жазылады."}, {"id": 5, "title": "Сөздегі «a» әріптері", "level": "Орташа", "text": "Латын әріптерімен жазылған бір сөз берілген. Ондағы кіші «a» әрпінің санын шығарыңыз.", "inp": "Бір жолда бір сөз.", "out": "Бір сан.", "tests": [{"i": "alma", "o": "2"}, {"i": "qazaqstan", "o": "3"}, {"i": "python", "o": "0"}, {"i": "banana", "o": "3"}, {"i": "aaaa", "o": "4"}], "solution": "s = input()\nk = 0\nfor ch in s:\n    if ch == 'a':\n        k += 1\nprint(k)\n", "starter": "s = input()\nk = 0\n", "hint": "for ch in s: жолдың әр символын бір-бірден береді. Ішінде if ch == 'a': шартымен санауышты арттырыңыз."}, {"id": 6, "title": "Факториал", "level": "Орташа", "text": "N! = 1 · 2 · ... · N. N бүтін саны берілген (1 ≤ N ≤ 15). N! мәнін шығарыңыз.", "inp": "Бір жолда бір бүтін сан N.", "out": "Бір сан: N!", "tests": [{"i": "1", "o": "1"}, {"i": "3", "o": "6"}, {"i": "5", "o": "120"}, {"i": "10", "o": "3628800"}, {"i": "15", "o": "1307674368000"}], "solution": "n = int(input())\np = 1\nfor i in range(1, n + 1):\n    p *= i\nprint(p)\n", "starter": "n = int(input())\np = 1\n", "hint": "Көбейтіндіні p = 1 деп бастаңыз (нөл емес). Цикл ішінде p *= i жазыңыз."}, {"id": 7, "title": "Оң сандар саны", "level": "Орташа", "text": "Бірінші жолда N саны, келесі N жолда бір-бірден бүтін сандар берілген. Олардың ішінде оң (0-ден үлкен) сандардың санын шығарыңыз.", "inp": "Бірінші жолда N, одан кейін N жолда N сан.", "out": "Бір сан.", "tests": [{"i": "5\n3\n-1\n0\n7\n2", "o": "3"}, {"i": "3\n-5\n-6\n-7", "o": "0"}, {"i": "1\n10", "o": "1"}, {"i": "4\n0\n0\n0\n0", "o": "0"}], "solution": "n = int(input())\nk = 0\nfor i in range(n):\n    x = int(input())\n    if x > 0:\n        k += 1\nprint(k)\n", "starter": "n = int(input())\nk = 0\n", "hint": "Цикл ішінде әр қадамда x = int(input()) оқыңыз да, if x > 0: k += 1 деп санаңыз."}, {"id": 8, "title": "Нөлдің орны (break)", "level": "Орташа", "text": "Бірінші жолда N, келесі N жолда бір-бірден бүтін сандар берілген. Бірінші кездескен нөлдің реттік нөмірін (1-ден бастап) шығарыңыз. Нөл болмаса, 0 шығарыңыз. Нөл табылған бойда циклді break арқылы тоқтатыңыз.", "inp": "Бірінші жолда N, одан кейін N жолда N сан.", "out": "Бір сан: нөлдің нөмірі немесе 0.", "tests": [{"i": "5\n4\n8\n0\n3\n7", "o": "3"}, {"i": "3\n1\n2\n3", "o": "0"}, {"i": "4\n0\n1\n2\n3", "o": "1"}, {"i": "6\n5\n5\n5\n5\n5\n0", "o": "6"}], "solution": "n = int(input())\np = 0\nfor i in range(1, n + 1):\n    x = int(input())\n    if x == 0:\n        p = i\n        break\nprint(p)\n", "starter": "n = int(input())\np = 0\n", "hint": "Нөл табылғанда p = i деп жазыңыз да, break қойыңыз. print(p) циклден тыс жазылады."}, {"id": 9, "title": "Тақ сандар (continue)", "level": "Орташа", "text": "Бір жолда N және M сандары берілген (N ≤ M). N-нен M-ге дейінгі (екеуін қоса) тақ сандарды бір жолда шығарыңыз. Жұп сандарды continue арқылы өткізіп жіберіңіз.", "inp": "Бір жолда екі бүтін сан: N және M.", "out": "Тақ сандар бір жолда.", "tests": [{"i": "14 25", "o": "15 17 19 21 23 25"}, {"i": "1 10", "o": "1 3 5 7 9"}, {"i": "3 3", "o": "3"}, {"i": "7 12", "o": "7 9 11"}, {"i": "2 3", "o": "3"}], "solution": "n, m = map(int, input().split())\nfor i in range(n, m + 1):\n    if i % 2 == 0:\n        continue\n    print(i, end=' ')\n", "starter": "n, m = map(int, input().split())\n", "hint": "Цикл ішінде: егер i жұп болса (i % 2 == 0), continue жазыңыз. Қалған print тек тақ сандарға жетеді."}, {"id": 10, "title": "Жұлдызшалар үшбұрышы", "level": "Күрделі", "text": "N бүтін саны берілген. N жол шығарыңыз: i-ші жолда i жұлдызша (*) болсын. Кірістірілген цикл қолданыңыз.", "inp": "Бір жолда бір бүтін сан N (1 ≤ N ≤ 10).", "out": "N жол: *, **, *** ...", "tests": [{"i": "1", "o": "*"}, {"i": "3", "o": "*\n**\n***"}, {"i": "5", "o": "*\n**\n***\n****\n*****"}, {"i": "7", "o": "*\n**\n***\n****\n*****\n******\n*******"}], "solution": "n = int(input())\nfor i in range(1, n + 1):\n    for j in range(i):\n        print('*', end='')\n    print()\n", "starter": "n = int(input())\n", "hint": "Сыртқы цикл жолдарды, ішкі цикл i рет орындалып жұлдызшаларды шығарады. Әр жолдан кейін бос print() жаңа жолға өтеді."}, {"id": 11, "title": "Көбейту кестесі N×N", "level": "Күрделі", "text": "N бүтін саны берілген (1 ≤ N ≤ 9). N жол мен N бағаннан тұратын кестені шығарыңыз: i-ші жол, j-ші бағандағы сан i · j. Сандарды бос орынмен бөліңіз.", "inp": "Бір жолда бір бүтін сан N.", "out": "N жол, әр жолда N сан.", "tests": [{"i": "1", "o": "1"}, {"i": "3", "o": "1 2 3\n2 4 6\n3 6 9"}, {"i": "5", "o": "1 2 3 4 5\n2 4 6 8 10\n3 6 9 12 15\n4 8 12 16 20\n5 10 15 20 25"}, {"i": "9", "o": "1 2 3 4 5 6 7 8 9\n2 4 6 8 10 12 14 16 18\n3 6 9 12 15 18 21 24 27\n4 8 12 16 20 24 28 32 36\n5 10 15 20 25 30 35 40 45\n6 12 18 24 30 36 42 48 54\n7 14 21 28 35 42 49 56 63\n8 16 24 32 40 48 56 64 72\n9 18 27 36 45 54 63 72 81"}], "solution": "n = int(input())\nfor i in range(1, n + 1):\n    for j in range(1, n + 1):\n        print(i * j, end=' ')\n    print()\n", "starter": "n = int(input())\n", "hint": "Сыртқы цикл i жолдарын, ішкі цикл j бағандарын айналады. print(i * j, end=' '), ал ішкі цикл біткен соң print()."}, {"id": 12, "title": "Жай сан ба? (for-else)", "level": "Күрделі", "text": "N бүтін саны берілген (N ≥ 2). N жай сан болса Jay, құрама сан болса Quramdas шығарыңыз. for-else құрылымын қолданыңыз: бөлгіш табылса, break.", "inp": "Бір жолда бір бүтін сан N.", "out": "Jay немесе Quramdas.", "tests": [{"i": "2", "o": "Jay"}, {"i": "3", "o": "Jay"}, {"i": "4", "o": "Quramdas"}, {"i": "9", "o": "Quramdas"}, {"i": "17", "o": "Jay"}, {"i": "25", "o": "Quramdas"}, {"i": "49", "o": "Quramdas"}, {"i": "97", "o": "Jay"}, {"i": "100", "o": "Quramdas"}], "solution": "n = int(input())\nfor i in range(2, n):\n    if n % i == 0:\n        print('Quramdas')\n        break\nelse:\n    print('Jay')\n", "starter": "n = int(input())\n", "hint": "for i in range(2, n): егер n % i == 0 болса, Quramdas шығарып, break жасаңыз. else цикл break-сіз аяқталғанда ғана орындалады, сонда Jay шығарыңыз."}];
+</script>
+<script>
+/* Python For циклі: интерфейс логикасы */
+(function () {
+'use strict';
+
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const fmt = s => esc(s).replace(/`([^`]+)`/g, '<code class="i">$1</code>');
+
+/* ---------- Сақтау (тек осы браузерге) ---------- */
+const KEY = 'py-for-v1';
+let store = { solved: {}, code: {}, quizBest: 0 };
+try { const raw = localStorage.getItem(KEY); if (raw) store = Object.assign(store, JSON.parse(raw)); } catch (e) { /* жад қолжетімсіз */ }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* ештеңе */ } }
+
+/* ---------- Синтаксисті бояу ---------- */
+function hl(code) {
+  const re = /(#[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|\b(if|elif|else|and|or|not|in|pass|for|while|break|continue|True|False|None)\b|\b(print|input|int|float|str|map|len|abs|min|max|round|sum|list|bool|range)(?=\()|\b(\d+(?:\.\d+)?)\b/g;
+  let out = '', last = 0, m;
+  while ((m = re.exec(code))) {
+    out += esc(code.slice(last, m.index));
+    const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : m[4] ? 'b' : 'n';
+    out += '<span class="' + cls + '">' + esc(m[0]) + '</span>';
+    last = m.index + m[0].length;
+  }
+  return out + esc(code.slice(last));
+}
+function codeBlock(code, stdin, noOpen) {
+  const btn = noOpen ? '' :
+    '<button class="mini" type="button" data-open="' + encodeURIComponent(code) + '" data-stdin="' + encodeURIComponent(stdin || '') + '">Тренажерде ашу ▸</button>';
+  return '<div class="codeblock"><div class="bar"><span>Python</span>' + btn + '</div><pre>' + hl(code.replace(/\n$/, '')) + '</pre></div>';
+}
+
+/* ---------- Блок-сызбалар ---------- */
+const dn = (x, y) => '<polygon class="arr" points="' + (x - 4) + ',' + (y - 7) + ' ' + (x + 4) + ',' + (y - 7) + ' ' + x + ',' + y + '"/>';
+const rt = (x, y) => '<polygon class="arr" points="' + (x - 7) + ',' + (y - 4) + ' ' + (x - 7) + ',' + (y + 4) + ' ' + x + ',' + y + '"/>';
+
+function forFlow() {
+  return '<svg viewBox="0 0 300 212" role="img" aria-label="for циклінің блок-сызбасы">' +
+    '<line x1="150" y1="2" x2="150" y2="14"/>' + dn(150, 22) +
+    '<polygon class="dia" points="84,44 112,22 188,22 216,44 188,66 112,66"/><text x="150" y="49">i = A, B, N</text>' +
+    '<line x1="150" y1="66" x2="150" y2="114"/>' + dn(150, 122) +
+    '<text class="lbl" x="150" y="96">әр мән үшін</text>' +
+    '<rect class="shape" x="96" y="122" width="108" height="34" rx="3"/><text x="150" y="144">Цикл денесі</text>' +
+    '<path class="ln" d="M96 139 H60 V44 H77"/>' + rt(84, 44) +
+    '<text class="lbl" style="text-anchor:end" x="52" y="92">келесі</text><text class="lbl" style="text-anchor:end" x="52" y="106">мән</text>' +
+    '<path class="ln" d="M216 44 H250 V196"/>' + dn(250, 204) +
+    '<text class="lbl" style="text-anchor:end" x="242" y="176">аяқталды</text></svg>';
+}
+function jumpFlow(kind) {
+  const brk = kind === 'break';
+  let s = '<svg viewBox="0 0 320 296" role="img" aria-label="' + kind + ' операторының блок-сызбасы">' +
+    '<polygon class="dia" points="70,28 94,10 166,10 190,28 166,46 94,46"/><text x="130" y="32">цикл шарты</text>' +
+    '<line x1="130" y1="46" x2="130" y2="58"/>' + dn(130, 66) +
+    '<rect class="shape" x="75" y="66" width="110" height="26" rx="3"/><text x="130" y="83">1-оператор</text>' +
+    '<line x1="130" y1="92" x2="130" y2="102"/>' + dn(130, 110) +
+    '<polygon class="dia" points="130,110 192,138 130,166 68,138"/><text x="130" y="142">' + kind + ' шарты?</text>' +
+    '<line x1="130" y1="166" x2="130" y2="178"/>' + dn(130, 186) +
+    '<text class="lbl" x="146" y="179">жоқ</text>' +
+    '<rect class="shape" x="75" y="186" width="110" height="26" rx="3"/><text x="130" y="203">2-оператор</text>' +
+    '<path class="ln" d="M130 212 V240 H28 V28 H63"/>' + rt(70, 28) +
+    '<path class="ln" d="M190 28 H292 V272"/>' + dn(292, 280) +
+    '<text class="lbl" style="text-anchor:end" x="284" y="266">цикл аяқталды</text>';
+  if (brk) {
+    s += '<path class="ln" d="M192 138 H292"/><circle class="arr" cx="292" cy="138" r="3"/><text class="lbl" x="242" y="131">иә</text>';
+  } else {
+    s += '<path class="ln" d="M68 138 H28"/><circle class="arr" cx="28" cy="138" r="3"/><text class="lbl" x="48" y="131">иә</text>';
+  }
+  return s + '</svg>';
+}
+
+/* ---------- Конспект ---------- */
+const LESSONS = [
+  { id: 's-cikl', t: '1. Цикл', html: () => `
+    <div class="def"><b>Цикл</b> — тұрақты қайталанып тұратын оқиғалар жиынтығы.</div>
+    <div class="def"><b>Цикл</b> — берілген шарт орындалғанға дейін бірнеше рет орындалатын тізбектелген нұсқаулық. Басқаша айтқанда, белгілі бір әрекеттің бірнеше мәрте қайталанып орындалуы.</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Ұғым</th><th>Мағынасы</th></tr></thead>
+      <tbody>
+        <tr><td><b>Циклдік процесс</b></td><td style="white-space:normal">әртүрлі бастапқы мәндердегі бірдей әрекетті немесе амалдарды бірнеше рет қайталауды қамтитын есептеу процесі</td></tr>
+        <tr><td><b>Цикл параметрі</b></td><td style="white-space:normal">циклдің әрбір қайталануы кезінде жаңа мәндерді қабылдайтын айнымалы</td></tr>
+        <tr><td><b>Цикл денесі</b></td><td style="white-space:normal">бірдей шама шегінісімен жазылған бір немесе бірнеше команда, бірнеше рет орындауды қажет ететін код тізбегі</td></tr>
+        <tr><td><b>Итерация</b></td><td style="white-space:normal">цикл денесінің бір рет орындалуы</td></tr>
+      </tbody></table></div>
+    <p>Бірнеше рет қайталанып орындалатын белгілі бір іс-әрекеттерді сипаттайтын алгоритмдер тобы <b>циклдік алгоритмдер</b> деп аталады.</p>
+    <h4>Программалаудағы цикл түрлері</h4>
+    <div class="two">
+      <div class="def"><b>Арифметикалық цикл.</b> Орындалу саны белгілі.<br><code class="i">for</code> параметрлі цикл</div>
+      <div class="def"><b>Қадамдық (итерация) цикл.</b> Орындалу саны белгісіз.<br><code class="i">while</code> шартты цикл</div>
+    </div>
+    <h4>Алғашқы мысал</h4>
+    <p>Цикл болмаса, 5 сан үшін 5 рет <code class="i">print</code> жазу керек. Цикл мұны екі жолмен орындайды:</p>
+    ${codeBlock('for i in range(1, 6):\n    print(i)\n', '')}` },
+
+  { id: 's-for', t: '2. For циклі', html: () => `
+    <p>Егер алгоритмді құру кезінде қайталанудың параметрлері алдын ала белгілі процесті ұйымдастыру қажет болса, онда <b>параметрлі цикл (for)</b> операторы қолданылады. Ол қайталау саны белгілі болған жағдайда қолданылады.</p>
+    <div class="two">
+      <figure class="flow" style="margin:0"><figcaption>for циклінің блок-сызбасы</figcaption>${forFlow()}</figure>
+      <div>
+        <div class="def"><b>I</b> — цикл параметрі (санауыш)</div>
+        <div class="def"><b>A</b> — параметрдің бастапқы мәні</div>
+        <div class="def"><b>B</b> — параметрдің соңғы мәні</div>
+        <div class="def"><b>N</b> — цикл қадамы</div>
+        <p style="margin-top:12px">Python тіліндегі <code class="i">for</code> операторының ерекшелігі: модификацияланған өрнек ретінде <code class="i">range()</code> функциясы қолданылады.</p>
+      </div>
+    </div>
+    <p style="margin-top:16px">Параметрлі цикл жұмысын ұйымдастыру үшін <code class="i">for</code> операторын <code class="i">range()</code> функциясымен бірге қолдану керек:</p>
+    ${codeBlock('for i in range(k, n, x):\n    <оператор немесе өрнек>\n', '', true)}
+    <p><code class="i">range(k, n, x)</code> функциясы <b>k</b>-дан <b>n-1</b>-ге дейін <b>x</b> қадаммен сандар тізімін жасайды. <b>i</b> — индекстік айнымалы немесе цикл параметрі. Параметр ретінде <code class="i">range</code> функциясы қолданылады: сандық тұрақты, айнымалы немесе арифметикалық өрнек.</p>
+    <p>Мысалы, k = 1, n = 11 және x = 2 болса, <code class="i">for i in range(1, 11, 2)</code> циклінде i мәні 1-ден 10 аралығында 2 қадаммен өзгереді: 1, 3, 5, 7, 9.</p>
+    <h4>Өзің сына: range-ге сандар енгіз</h4>
+    <div class="tt" id="rx"></div>
+    <h4>range функциясының диапазонын берудің үш нұсқасы</h4>
+    <ol>
+      <li>Бір параметр көрсетілсе, i нөлге тең бастапқы мәнді қабылдайды: <code class="i">for i in range(11)</code> (яғни 0-ден 11-ге дейін қоса алмағанда: 0 1 2 3 4 5 6 7 8 9 10).</li>
+      <li>Екі параметр көрсетілсе, i келесі мәндерді қабылдайды: <code class="i">for i in range(1, 11)</code> (яғни 1-ден 11-ге дейін қоса алмағанда: 1 2 3 4 5 6 7 8 9 10). Бірінші параметр — бастапқы мән, екінші параметр — соңғы позицияның алдындағы мән n-ге тең. Баспаға шығарылмайтын n + 1 позицияда соңғы мән орналастырылады.</li>
+      <li>Үш параметр көрсетілсе, үшіншісі циклге қадамды көрсетеді: <code class="i">for i in range(1, 11, 2)</code> (яғни 1-ден 11-ге дейін қоса алмағанда 2 қадаммен: 1 3 5 7 9).</li>
+    </ol>
+    <div class="note"><strong>Есте сақта!</strong>Бірінші параметр екінші параметрден үлкен немесе екеуі бір-біріне тең болған жағдайда цикл денесі орындалмайды.</div>
+    <h4>for операторында range() функциясын қолдану түрлері</h4>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th><code>for i in range(n)</code></th><th><code>for i in range(k, n)</code></th><th><code>for i in range(k, n, x)</code></th></tr></thead>
+      <tbody><tr>
+        <td class="top"><pre>for i in range(6):
+    print(i)
+Нәтиже:
+0
+1
+2
+3
+4
+5</pre></td>
+        <td class="top"><pre>for i in range(6, 12):
+    print(i)
+Нәтиже:
+6
+7
+8
+9
+10
+11</pre></td>
+        <td class="top"><pre>for i in range(6, 17, 2):
+    print(i)
+Нәтиже:
+6
+8
+10
+12
+14
+16</pre></td>
+      </tr></tbody></table></div>
+    <h4>For циклі өсу ретімен</h4>
+    <p>1-ден 100-ге дейінгі сандардың қосындысы. <code class="i">s += i</code> жазуы <code class="i">s = s + i</code> дегенмен бірдей.</p>
+    ${codeBlock('i = s = 0\nfor i in range(1, 101):\n    s += i\nprint(s)\n', '')}
+    <h4>For циклі кему ретімен</h4>
+    ${codeBlock('i = 0\nfor i in range(10, 0, -1):\n    print(i)\n', '')}
+    <h4>Python-дағы for циклінің тағы бір қолданылуы</h4>
+    <p>Python тілінде <code class="i">for</code> циклі тек <code class="i">range()</code> функциясымен ғана емес, итерацияланатын объектілермен де қолданылады: жол немесе тізім.</p>
+    <div class="two">
+      <div>${codeBlock('s = "Python"\nfor ch in s:\n    print(ch)\n', '')}<p class="muted" style="margin-top:6px">Жол: ch әр қадамда бір символ алады (P, y, t, h, o, n).</p></div>
+      <div>${codeBlock('a = [4, 7, 2, 9]\nfor x in a:\n    print(x)\n', '')}<p class="muted" style="margin-top:6px">Тізім: x әр қадамда бір элемент алады (4, 7, 2, 9).</p></div>
+    </div>` },
+
+  { id: 's-inf', t: '3. Шексіз циклдер', html: () => `
+    <p>Кейбір бағдарламаларда циклді басқару мүмкін болмай қалады. Бұл — программалау кезінде жіберген қателерден туындайтын жағдай. Мұндай циклдер <b>шексіз циклдер</b> деп аталады.</p>
+    <p>Шексіз цикл кезінде бағдарламаны тоқтату үшін <b>Ctrl + C</b> пернелерінің комбинациясын бір мезгілде басу керек.</p>
+    <p>Қажет болған жағдайларда шексіз циклді модельдеу керек. Бұл тәсілді ұзақ уақыт орындалу үшін пайдалануға болады.</p>
+    <h4>Мысал: қадам дұрыс өзгермейді</h4>
+    <p>Мұнда <code class="i">n</code> азая береді, сондықтан <code class="i">n &lt; 5</code> шарты ешқашан жалған болмайды.</p>
+    ${codeBlock('n = 0\nwhile n < 5:\n    n = n - 1   # n өспейді, кемиді\nprint(n)\n', '')}
+    <div class="note"><strong>Тренажерде</strong>Бұл мысалды іске қосып көріңіз. Бетіміздегі тренажер 400 000 қадамнан кейін бағдарламаны өзі тоқтатып, түсініктеме көрсетеді. Нағыз Python-да оны Ctrl + C арқылы тоқтатасыз.</div>` },
+
+  { id: 's-nest', t: '4. Кірістірілген циклдер', html: () => `
+    <p>Бірінің ішіне екіншісін кірістіріп пайдаланылған бірнеше қарапайым циклдер <b>кірістірілген циклдер</b> деп аталады.</p>
+    <div class="def"><b>Ішкі цикл</b> — басқа циклдің ішінде кездесетін цикл.</div>
+    <p>Егер бағдарламада бір цикл қолданылса, ол n рет жұмыс істейді. Егер бағдарламада кірістірілген 2 цикл қолданылса, онда сыртқы цикл n рет орындалғанда ішкі цикл n · n рет жұмыс істейді. Мысалы, төмендегі циклде сыртқы цикл 10 рет, ішкі цикл денесі 100 рет, жалпы 110 қадам жұмыс істейді.</p>
+    ${codeBlock('for i in range(1, 11):\n    for j in range(1, 11):\n        pass\n', '')}
+    <h4>Өзің сына: көбейту кестесі</h4>
+    <p>Сыртқы және ішкі цикл санын таңдаңыз да, бағдарлама қандай кесте шығаратынын және цикл неше рет жұмыс істейтінін қараңыз.</p>
+    <div class="tt" id="nx"></div>
+    <p style="margin-top:14px">Бағдарлама кодынан көріп тұрғанымыздай, сыртқы цикл 1 рет орындалғанда, ішкі цикл бүтіндей орындалып шығады. Деректерді тікбұрыш пішінде берген кезде <code class="i">print()</code> операторын дұрыс орналастыру маңызды. Бұл жерде <code class="i">end="\\t"</code> деректердің арасын <b>табуляция</b> арқылы бірдей қашықтыққа жылжытады, ал ішкі цикл біткеннен кейінгі бос <code class="i">print()</code> жаңа жолға өткізеді.</p>
+    <h4>Кірістірілген циклдерді қолдануда жиі кездесетін қателер</h4>
+    <ul>
+      <li>ішкі және сыртқы циклдердің цикл параметріне бірдей айнымалы жазу</li>
+      <li>кірістірілген ішкі, сыртқы циклдерге қатысты операторларды орналастыруда бос орындардың санынан қателесуден оператор немесе өрнектердің циклге енбей қалу жағдайы</li>
+      <li>цикл параметрлеріне нақты сандарды қолдану</li>
+    </ul>` },
+
+  { id: 's-ctrl', t: '5. Циклді басқару операторлары', html: () => `
+    <p>Программа орындалуы барысында цикл жұмысын басқарып отыруға, оның жұмысына араласуға тура келеді. Программалау кезінде ағымдағы цикл қадамы (итерация) жұмысын шарт қою арқылы тоқтатып, бірден келесі цикл қадамына (итерацияға) өтуіңе болады. Бұлай істеуге <code class="i">continue</code> нұсқаулығы көмектеседі.</p>
+    <div class="cmp">
+      <figure class="flow tall" style="margin:0"><figcaption>break: циклден шығу</figcaption>${jumpFlow('break')}</figure>
+      <figure class="flow tall" style="margin:0"><figcaption>continue: келесі итерацияға өту</figcaption>${jumpFlow('continue')}</figure>
+    </div>
+
+    <h4>Continue (жалғастыру)</h4>
+    <div class="def"><b>Continue</b> — белгілі бір қойылған шарттың көмегімен ағымдағы цикл итерациясын тоқтатып, келесі цикл итерациясына ауыстыратын цикл нұсқаулығы.</div>
+    <p><code class="i">continue</code> нұсқаулығы циклдің басына бірден ауысуды қамтамасыз етеді. Бұл нұсқаулық арқылы кей жағдайларда циклдерді кіріктіріп пайдаланудан сақтайды. Оны циклдің екі түрінде қолдануға болады: <code class="i">for</code> параметрлі циклі мен <code class="i">while</code> шартты циклінде.</p>
+    <div class="two">
+      <div>${codeBlock('for i in range(k, n, x):\n    <1-оператор не өрнек>\n    <2-оператор не өрнек>\n    if <шарт>:\n        continue\n    ...\n    <n-оператор не өрнек>\n', '', true)}</div>
+      <div>${codeBlock('while <шарт>:\n    <1-оператор не өрнек>\n    <2-оператор не өрнек>\n    if <шарт>:\n        continue\n    ...\n    <n-оператор не өрнек>\n', '', true)}</div>
+    </div>
+    <p>N-нен M-ге дейінгі тақ сандарды шығару (жұптар continue арқылы өткізіледі). Мысал үшін кіріс: <code class="i">14 25</code>, нәтиже: <code class="i">15 17 19 21 23 25</code>.</p>
+    <div class="two">
+      <div><p class="muted">for параметрлі циклінде</p>${codeBlock("N, M = map(int, input().split())\nfor i in range(N, M + 1):\n    if i % 2 == 0:\n        continue\n    print(i, end=' ')\n", '14 25')}</div>
+      <div><p class="muted">while шартты циклінде</p>${codeBlock("N, M = map(int, input().split())\nN = N - 1\nwhile N <= M:\n    N = N + 1\n    if N % 2 == 0:\n        continue\n    print(N, end=' ')\n", '14 25')}</div>
+    </div>
+
+    <h4>Break (үзілу)</h4>
+    <p>Программалау кезінде цикл жұмысы мақсат етілген нәтижеге жеткен уақытта оның жұмысын тоқтатуға болады. Ол үшін <code class="i">break</code> нұсқаулығын пайдаланамыз.</p>
+    <div class="def"><b>Break</b> — белгілі бір қойылған шарт орындалуымен ағымдағы цикл жұмысын бірден тоқтатып, программа жұмысын циклден шығарып, әрі қарай жалғастыратын цикл нұсқаулығы.</div>
+    <p>Python-да <code class="i">break</code> нұсқаулығы цикл жұмысына әсер ететін сыртқы фактор пайда болған кезде циклді бұзуға мүмкіндік береді. Оны <code class="i">for</code> параметрлі циклі мен <code class="i">while</code> шартты циклінде қолдануға болады.</p>
+    <div class="two">
+      <div>${codeBlock('for i in range(k, n, x):\n    <1-оператор не өрнек>\n    <2-оператор не өрнек>\n    if <шарт>:\n        break\n    ...\n    <n-оператор не өрнек>\n', '', true)}</div>
+      <div>${codeBlock('while <шарт>:\n    <1-оператор не өрнек>\n    <2-оператор не өрнек>\n    if <шарт>:\n        break\n    ...\n    <n-оператор не өрнек>\n', '', true)}</div>
+    </div>
+    <p>Мысал: N сан енгізіледі. Бірінші нөлдің реттік нөмірін (индексін) табу. Кіріс: N = 5, сандар 4, 8, 0 (нөл табылғанда цикл тоқтайды), нәтиже: <code class="i">index= 3</code>.</p>
+    <div class="two">
+      <div><p class="muted">for параметрлі циклінде</p>${codeBlock("N = int(input('N='))\np = 0\nfor i in range(1, N + 1):\n    x = int(input(''))\n    if x == 0:\n        p = i\n        break\nprint('index=', p)\n", '5\n4\n8\n0')}</div>
+      <div><p class="muted">while шартты циклінде</p>${codeBlock("N = int(input('N='))\ni = p = 0\nwhile i < N:\n    i = i + 1\n    x = int(input())\n    if x == 0:\n        p = i\n        break\nprint('index=', p)\n", '5\n4\n8\n0')}</div>
+    </div>
+
+    <h4>Else циклді басқару нұсқаулығы</h4>
+    <p>Өткен тақырыптарда <code class="i">break</code> пен <code class="i">continue</code> цикл нұсқаулықтарын циклдің екі түрінде қолдану жолдарымен таныстық. Бұл нұсқаулықтарды циклдің ішінде шарт тексеру операторымен бірге қолдандық. Осындай нұсқаулықтың тағы бірі — <code class="i">else</code> цикл басқару нұсқаулығы.</p>
+    <p><code class="i">else</code> нұсқаулығының алдыңғы екеуінен айырмашылығы — <code class="i">for</code> және <code class="i">while</code> циклдерінің сыртында орналасады. <code class="i">else</code> нұсқаулығы цикл барлық қадамды толық орындап, қалыпты жағдайда өз жұмысын аяқтағанын немесе <code class="i">break</code> арқылы бірден тоқтағанын көрсетеді.</p>
+    <div class="note"><strong>Есте сақта</strong><code class="i">else</code> нұсқаулығы цикл тек <code class="i">break</code>-ті пайдаланбай, өз жұмысын қалыпты аяқтағанда ғана орындалады.</div>
+    <div class="two" style="margin-top:14px">
+      <div>${codeBlock('for i in range(k, n, x):\n    <1-оператор не өрнек>\n    <2-оператор не өрнек>\n    ...\n    <n-оператор не өрнек>\nelse:\n    <оператор не өрнек>\n', '', true)}<p class="muted" style="margin-top:6px">1-схема. for циклінің толық құрылымы</p></div>
+      <div>${codeBlock('while <шарт>:\n    <1-оператор не өрнек>\n    <2-оператор не өрнек>\n    ...\n    <n-оператор не өрнек>\nelse:\n    <оператор не өрнек>\n', '', true)}<p class="muted" style="margin-top:6px">2-схема. while циклінің толық құрылымы</p></div>
+    </div>
+    <p style="margin-top:14px"><code class="i">for</code> циклінде егер цикл денесінде <code class="i">break</code> нұсқаулығы болмаса, онда цикл өз жұмысында барлық қадамды толық аяқтайды. Содан кейін ғана <code class="i">else</code> блогындағы оператор не өрнекті орындайды.</p>
+    <p><code class="i">while</code> циклінде цикл жұмысын цикл шартын тексеруден бастайды. Егер шарт «ақиқат» болса, онда цикл жұмысын жалғастырады. Ал егер шарт «жалған» болса, онда <code class="i">else</code> блогындағы командалар орындалып барып, цикл операторы жұмысын аяқтайды.</p>
+    <h4>For циклімен else басқару операторы</h4>
+    <p>N сан енгізіледі. Тізбекте теріс сан болса, хабарлама шығады. Теріс сан болмаса, барлық сандардың қосындысы шығады. Мысал: сандар 2, 3, 5, 6, 7, нәтиже: <code class="i">s= 23</code>.</p>
+    ${codeBlock("N = int(input('N='))\ns = 0\nfor i in range(1, N + 1):\n    x = int(input())\n    s += x\n    if x < 0:\n        print('Tizbekte teris san bar')\n        break\nelse:\n    print('s=', s)\n", '5\n2\n3\n5\n6\n7')}
+    <h4>While циклімен else басқару операторы</h4>
+    <p>Санның барлық цифрлары 5-тен кем емес пе, соны тексеру. Бір цифр 5-тен кіші болса, <code class="i">Joq</code> шығады және цикл тоқтайды. Әйтпесе <code class="i">Ia</code>. Мысал: x = 9584558875 үшін нәтиже <code class="i">Joq</code>.</p>
+    ${codeBlock("x = int(input('x='))\nk = s = 0\nwhile x != 0:\n    k = x % 10\n    x //= 10\n    if k < 5:\n        print('Joq')\n        break\nelse:\n    print('Ia')\n", '9584558875')}` },
+
+  { id: 's-err', t: '6. Жиі кездесетін қателер', html: () => `
+    <ul>
+      <li><b>Қос нүкте ұмытылған.</b> <code class="i">for i in range(5)</code> емес, <code class="i">for i in range(5):</code> болуы керек. Бұл <code class="i">while</code> және <code class="i">else:</code> үшін де дұрыс.</li>
+      <li><b>range соңғы мәнді қоспайды.</b> 1-ден N-ге дейін қосып санау үшін <code class="i">range(1, N + 1)</code> жазыңыз.</li>
+      <li><b>Кему ретінде қадам ұмытылған.</b> <code class="i">range(10, 0)</code> бос, ал <code class="i">range(10, 0, -1)</code> 10-нан 1-ге дейін санайды.</li>
+      <li><b>Шегініс жоқ.</b> Цикл денесі 4 бос орынмен шегінеді. <code class="i">print</code> шегіністен тыс жазылса, ол цикл біткеннен кейін бір-ақ рет орындалады.</li>
+      <li><b>Ішкі және сыртқы циклде бірдей айнымалы.</b> Сыртқы үшін <code class="i">i</code>, ішкі үшін <code class="i">j</code> қолданыңыз.</li>
+      <li><b>while-да қадам өзгермейді.</b> Шарттағы айнымалы цикл ішінде өзгермесе, цикл шексіз болады.</li>
+      <li><b>Қосындыны цикл ішінде нөлдеу.</b> <code class="i">s = 0</code> циклдің алдында жазылады, ішінде емес.</li>
+      <li><b>input() мәтін қайтарады.</b> Сан керек болса, <code class="i">int(input())</code> жазыңыз.</li>
+    </ul>
+    <p>Бұл қателердің бәрін «Тренажер» бөлімінде әдейі жіберіп көріп, қате хабарламасын оқуға болады.</p>` }
+];
+
+function renderTheory() {
+  $('#toc').innerHTML = LESSONS.map(l => '<button type="button" data-goto="' + l.id + '">' + esc(l.t) + '</button>').join('');
+  $('#lessons').innerHTML = LESSONS.map(l => '<section class="lesson" id="' + l.id + '"><h3>' + esc(l.t) + '</h3>' + l.html() + '</section>').join('');
+  initRange();
+  initNested();
+}
+
+/* ---------- range виджеті ---------- */
+function initRange() {
+  const root = $('#rx');
+  let mode = 3;
+  const names = ['range(n)', 'range(k, n)', 'range(k, n, x)'];
+  root.innerHTML = '<div class="tt-ctl"><span class="seg" role="group" aria-label="range түрі">' +
+    [1, 2, 3].map(m => '<button type="button" data-m="' + m + '" aria-pressed="' + (m === 3) + '">' + names[m - 1] + '</button>').join('') + '</span>' +
+    '<label class="num-in">k <input id="rx-k" type="number" value="1" step="1" inputmode="numeric"></label>' +
+    '<label class="num-in">n <input id="rx-n" type="number" value="11" step="1" inputmode="numeric"></label>' +
+    '<label class="num-in">x <input id="rx-x" type="number" value="2" step="1" inputmode="numeric"></label></div>' +
+    '<div id="rx-out" aria-live="polite"></div>';
+  const val = id => { const v = parseInt($('#' + id).value, 10); return Number.isFinite(v) ? v : null; };
+  function update() {
+    $('#rx-k').disabled = mode === 1;
+    $('#rx-x').disabled = mode !== 3;
+    const k = mode === 1 ? 0 : val('rx-k'), n = val('rx-n'), x = mode === 3 ? val('rx-x') : 1;
+    const out = $('#rx-out');
+    if (k === null || n === null || x === null) { out.innerHTML = '<p class="rx-msg warn">Бүтін сандарды енгізіңіз.</p>'; return; }
+    const args = mode === 1 ? n : mode === 2 ? k + ', ' + n : k + ', ' + n + ', ' + x;
+    let h = '<div class="rx-code">for i in range(' + args + '):</div>';
+    if (x === 0) { out.innerHTML = h + '<p class="rx-msg warn">Қадам 0 болмайды: Python ValueError қатесін шығарады.</p>'; return; }
+    const cnt = x > 0 ? Math.max(0, Math.ceil((n - k) / x)) : Math.max(0, Math.ceil((k - n) / (-x)));
+    const vals = [];
+    for (let i = 0, v = k; i < Math.min(cnt, 30); i++, v += x) vals.push(v);
+    h += '<div class="cx-row">' + vals.map(v => '<span class="cx">' + v + '</span>').join('') + (cnt > 30 ? '<span class="cx more">… барлығы ' + cnt + '</span>' : '') + '</div>';
+    if (cnt > 0) {
+      h += '<p class="rx-msg">Цикл денесі <b>' + cnt + '</b> рет орындалады. Соңғы мән ' + n + ' жетпейді, ол қосылмайды.</p>';
+    } else {
+      h += '<p class="rx-msg warn">Цикл денесі бір рет те орындалмайды. ' + (x > 0 ? 'Бірінші параметр екіншіден үлкен немесе тең.' : 'Қадам теріс болғанда бірінші параметр екіншіден үлкен болуы керек.') + '</p>';
+    }
+    out.innerHTML = h;
+  }
+  root.addEventListener('click', e => {
+    const b = e.target.closest('button[data-m]');
+    if (!b) return;
+    mode = +b.dataset.m;
+    $$('button[data-m]', root).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    update();
+  });
+  root.addEventListener('input', update);
+  update();
+}
+
+/* ---------- Кірістірілген цикл виджеті ---------- */
+function initNested() {
+  const root = $('#nx');
+  root.innerHTML = '<div class="tt-ctl">' +
+    '<label class="num-in">сыртқы <input id="nx-a" type="number" min="1" max="9" value="5" inputmode="numeric"></label>' +
+    '<label class="num-in">ішкі <input id="nx-b" type="number" min="1" max="9" value="5" inputmode="numeric"></label></div>' +
+    '<div id="nx-out" aria-live="polite"></div>';
+  const val = id => { const v = parseInt($('#' + id).value, 10); return Number.isFinite(v) ? Math.min(9, Math.max(1, v)) : 5; };
+  function update() {
+    const a = val('nx-a'), b = val('nx-b');
+    const code = 'for i in range(1, ' + (a + 1) + '):\n    for j in range(1, ' + (b + 1) + '):\n        print(i * j, end="\\t")\n    print()\n';
+    let rows = '';
+    for (let i = 1; i <= a; i++) {
+      rows += '<tr>';
+      for (let j = 1; j <= b; j++) rows += '<td>' + (i * j) + '</td>';
+      rows += '</tr>';
+    }
+    $('#nx-out').innerHTML = codeBlock(code, '', true).replace('class="codeblock"', 'class="codeblock" style="margin-bottom:12px"') +
+      '<div class="tbl-wrap" style="width:fit-content;max-width:100%;background:var(--surface)"><table class="gridtbl"><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="counts"><span>Сыртқы цикл: <b>' + a + '</b> рет</span><span>Ішкі цикл денесі: <b>' + (a * b) + '</b> рет</span><span>Жалпы: <b>' + (a + a * b) + '</b> қадам</span></div>';
+  }
+  root.addEventListener('input', update);
+  update();
+}
+
+/* ---------- Редактор көмекшісі ---------- */
+function enhance(ta, onRun) {
+  const ins = t => { ta.setRangeText(t, ta.selectionStart, ta.selectionEnd, 'end'); ta.dispatchEvent(new Event('input')); };
+  ta.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { ta.dataset.free = '1'; return; }
+    if (e.key === 'Tab' && !e.shiftKey && ta.dataset.free !== '1') { e.preventDefault(); ins('    '); return; }
+    ta.dataset.free = '';
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); onRun(); return; }
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      const before = ta.value.slice(0, ta.selectionStart);
+      const line = before.slice(before.lastIndexOf('\n') + 1);
+      let ind = (line.match(/^ */) || [''])[0];
+      if (/:\s*$/.test(line)) ind += '    ';
+      e.preventDefault();
+      ins('\n' + ind);
+    }
+  });
+}
+
+/* ---------- Қате түсініктемелері ---------- */
+function hintFor(err) {
+  const m = err.msg || '', t = err.type;
+  if (t === 'LoopLimit') return 'Бағдарлама 400 000 қадамнан асып кетті. Бұл шексіз цикл болуы мүмкін. while шартындағы айнымалы цикл ішінде дұрыс өзгеретінін немесе break бар екенін тексеріңіз. for-да range өте үлкен болмауы керек.';
+  if (t === 'NotSupported') return 'Бұл тренажер if, for, while, range, break, continue, else, input, print, int, float, map операторларын орындайды. «' + m + '» мұнда қолдау көрсетілмейді.';
+  if (t === 'SyntaxError') {
+    if (m.includes("expected ':'")) return 'for, while, if, elif немесе else жолының соңына қос нүкте «:» қойылмаған.';
+    if (m.includes("Expected 'in'")) return 'for жолында айнымалыдан кейін in сөзі керек: for i in range(5):';
+    if (m.includes('outside loop')) return 'break және continue тек for немесе while циклінің ішінде жазылады.';
+    if (m.includes("Maybe you meant '=='")) return 'Салыстыру үшін екі тең белгісі «==» жазылады. Бір «=» мән меншіктеуге арналған.';
+    if (m.includes('invalid character')) return 'Кодта түзу емес белгі бар (мысалы, қисық тырнақша ’ немесе “). Түзу тырнақша \' немесе " қолданыңыз.';
+    if (m.includes('Missing parentheses')) return 'print аргументі жақшаға алынады: print(...).';
+    if (m.includes('never closed') || m.includes('unmatched')) return 'Жақшаның ашылуы мен жабылуының саны сәйкес емес.';
+    if (m.includes('unterminated string')) return 'Мәтіннің басындағы және соңындағы тырнақша сәйкес емес.';
+    return 'Жолдың жазылуын тексеріңіз: қос нүкте, жақша, тырнақша және else/elif орны.';
+  }
+  if (t === 'IndentationError') return 'Цикл мен шарт денесі 4 бос орынмен (немесе Tab) шегініп жазылады. Бір блоктағы шегініс бірдей болуы керек.';
+  if (t === 'NameError') return 'Айнымалы алдымен мән алуы керек. Атын қате жазбағаныңызды тексеріңіз, регистр маңызды (a және A әртүрлі).';
+  if (t === 'ValueError') {
+    if (m.includes('arg 3')) return 'range қадамы 0 болмайды.';
+    if (m.includes('invalid literal')) return 'int() мәтінді санға айналдыра алмады. «Кіріс деректері» өрісіне дұрыс сан жазылғанын тексеріңіз.';
+    if (m.includes('unpack')) return 'Бір жолда қажетті сан саны жоқ немесе артық. Сандарды бос орынмен бөліп жазыңыз.';
+  }
+  if (t === 'EOFError') return 'input() көбірек мән сұрады. «Кіріс деректері» өрісіне әр input() үшін жеке жолға мән жазыңыз.';
+  if (t === 'ZeroDivisionError') return 'Нөлге бөлуге болмайды. Алдымен бөлгіштің нөл емес екенін шартпен тексеріңіз.';
+  if (t === 'TypeError') {
+    if (m.includes('interpreted as an integer')) return 'range ішіне бүтін сан керек. Санды int() арқылы бүтінге айналдырыңыз, мысалы range(int(input())).';
+    if (m.includes('not iterable')) return 'for тек range(...), жол немесе тізім бойынша айналады. Санның өзі бойынша айналуға болмайды, range(n) қолданыңыз.';
+    if (m.includes('concatenate')) return 'Мәтін мен санды + арқылы қосуға болмайды. Үтір қолданыңыз: print("a", 5), немесе санды str() арқылы мәтінге айналдырыңыз.';
+    return 'Амал типтері сәйкес келмейді. Санды мәтінмен немесе мәтінді санмен салыстырмай, алдымен int() қолданыңыз.';
+  }
+  return '';
+}
+function errHTML(err) {
+  const head = err.type === 'NotSupported' ? 'Қолдау жоқ: ' + esc(err.msg) : err.type === 'LoopLimit' ? 'Цикл тоқтамады' : esc(err.type) + ': ' + esc(err.msg);
+  const where = err.ln ? '<p class="muted">' + err.ln + '-жолда</p>' : '';
+  const h = hintFor(err);
+  return '<div class="errbox"><p><code>' + head + '</code></p>' + where + (h ? '<p>' + esc(h) + '</p>' : '') + '</div>';
+}
+
+/* ---------- Тренажер ---------- */
+const EXAMPLES = [
+  { n: 'range(6)', stdin: '', code: 'for i in range(6):\n    print(i)\n' },
+  { n: 'Қадаммен: range(6, 17, 2)', stdin: '', code: 'for i in range(6, 17, 2):\n    print(i)\n' },
+  { n: '1-ден 100-ге дейінгі қосынды', stdin: '', code: 'i = s = 0\nfor i in range(1, 101):\n    s += i\nprint(s)\n' },
+  { n: 'Кему ретімен', stdin: '', code: 'for i in range(10, 0, -1):\n    print(i)\n' },
+  { n: 'Жолдың әріптері', stdin: '', code: 's = "Python"\nfor ch in s:\n    print(ch)\n' },
+  { n: 'Көбейту кестесі (кірістірілген)', stdin: '', code: 'i = j = 0\nfor i in range(1, 6):\n    for j in range(1, 6):\n        print(i * j, end="\\t")\n    print()\n' },
+  { n: 'continue: тақ сандар', stdin: '14 25', code: "N, M = map(int, input().split())\nfor i in range(N, M + 1):\n    if i % 2 == 0:\n        continue\n    print(i, end=' ')\n" },
+  { n: 'break: нөлдің орны', stdin: '5\n4\n8\n0', code: "N = int(input('N='))\np = 0\nfor i in range(1, N + 1):\n    x = int(input(''))\n    if x == 0:\n        p = i\n        break\nprint('index=', p)\n" },
+  { n: 'for-else', stdin: '5\n2\n3\n5\n6\n7', code: "N = int(input('N='))\ns = 0\nfor i in range(1, N + 1):\n    x = int(input())\n    s += x\n    if x < 0:\n        print('Tizbekte teris san bar')\n        break\nelse:\n    print('s=', s)\n" },
+  { n: 'while-else', stdin: '9584558875', code: "x = int(input('x='))\nk = s = 0\nwhile x != 0:\n    k = x % 10\n    x //= 10\n    if k < 5:\n        print('Joq')\n        break\nelse:\n    print('Ia')\n" },
+  { n: 'Шексіз цикл', stdin: '', code: 'n = 0\nwhile n < 5:\n    n = n - 1   # n өспейді, кемиді\nprint(n)\n' }
+];
+
+function initTrainer() {
+  const ed = $('#ed'), sin = $('#stdin'), out = $('#out'), meta = $('#run-meta');
+  $('#examples').innerHTML = EXAMPLES.map((x, i) => '<button type="button" class="chip" data-ex="' + i + '">' + esc(x.n) + '</button>').join('');
+  function clearOut() {
+    out.innerHTML = '<pre class="console"><span class="empty">Нәтиже осында шығады. «Іске қосу» батырмасын басыңыз.</span></pre>';
+    meta.innerHTML = '';
+  }
+  function load(code, stdin) { ed.value = code; sin.value = stdin || ''; clearOut(); }
+  function run() {
+    const r = PyLite.run(ed.value, { stdin: sin.value, echo: true });
+    let h = '';
+    if (r.error && !r.out) h += errHTML(r.error);
+    else {
+      h += '<pre class="console">' + (r.out ? esc(r.out) : '<span class="empty">(ештеңе шығарылмады)</span>') + '</pre>';
+      if (r.cut) h += '<p class="cutnote" style="padding:0 14px 10px">Нәтиже тым ұзын, алғашқы бөлігі ғана көрсетілді.</p>';
+      if (r.error) h += errHTML(r.error);
+    }
+    out.innerHTML = h;
+    let m = '';
+    if (r.loops.length) {
+      m += '<div class="sub"><h4>Циклдер қалай орындалды</h4><ul class="loops">' + r.loops.map(l => {
+        let info = l.iters + ' қадам (итерация)';
+        if (l.runs > 1) info += ' · ' + l.runs + ' рет іске қосылды';
+        const vals = l.kind === 'for' && l.values.length ? '<span class="vals">' + esc(l.names) + ' = ' + l.values.map(esc).join(', ') + (l.iters > l.values.length ? ' …' : '') + '</span>' : '';
+        return '<li><span><span class="ln">' + l.ln + '-жол</span> <code>' + esc(l.src) + '</code></span><span>' + info + '</span>' + vals + '</li>';
+      }).join('') + '</ul></div>';
+    }
+    if (r.trace.length) {
+      m += '<div class="sub"><h4>Шарттар қалай тексерілді</h4><ul class="trace">' + r.trace.map(t => {
+        const pill = t.result === null ? '<span class="pill e">орындалды</span>' : t.result ? '<span class="pill t">Ақиқат</span>' : '<span class="pill f">Жалған</span>';
+        return '<li><span class="ln">' + t.ln + '-жол</span><code>' + esc(t.src) + '</code>' + pill + '</li>';
+      }).join('') + '</ul>' + (r.traceCut ? '<p class="cutnote">Алғашқы 60 тексеру ғана көрсетілді.</p>' : '') + '</div>';
+    }
+    if (r.vars.length) {
+      m += '<div class="sub"><h4>Айнымалылар</h4><div class="vars">' + r.vars.map(v => '<span class="var">' + esc(v.name) + ' = ' + esc(v.value) + '<i>' + esc(v.type) + '</i></span>').join('') + '</div></div>';
+    }
+    meta.innerHTML = m;
+  }
+  enhance(ed, run); enhance(sin, run);
+  $('#run').addEventListener('click', run);
+  $('#clear').addEventListener('click', () => { ed.value = ''; clearOut(); ed.focus(); });
+  $('#examples').addEventListener('click', e => {
+    const b = e.target.closest('[data-ex]');
+    if (!b) return;
+    const x = EXAMPLES[+b.dataset.ex];
+    $$('#examples .chip').forEach(c => c.setAttribute('aria-pressed', c === b ? 'true' : 'false'));
+    load(x.code, x.stdin);
+  });
+  load(EXAMPLES[2].code, EXAMPLES[2].stdin);
+  window.openInTrainer = (code, stdin) => { $$('#examples .chip').forEach(c => c.setAttribute('aria-pressed', 'false')); load(code, stdin); showTab('trenazher'); ed.focus(); };
+}
+
+/* ---------- Есептер ---------- */
+const norm = s => s.replace(/\r/g, '').split('\n').map(l => l.replace(/\s+$/, '')).join('\n').replace(/\s+$/, '');
+let taskFilter = 'all', openTask = null;
+
+function renderTasks() {
+  const box = $('#tasks');
+  box.innerHTML = TASKS.filter(t => taskFilter === 'all' || t.level === taskFilter).map(t => {
+    const done = !!store.solved[t.id];
+    const isOpen = openTask === t.id;
+    return '<article class="task" data-id="' + t.id + '" data-done="' + (done ? 1 : 0) + '">' +
+      '<button type="button" class="task-h" aria-expanded="' + isOpen + '" aria-controls="tb' + t.id + '" data-toggle="' + t.id + '">' +
+      '<span class="num">' + (done ? '✓' : t.id) + '</span><span class="task-t">' + esc(t.title) + '</span><span class="lvl">' + esc(t.level) + '</span></button>' +
+      (isOpen ? taskBody(t) : '') + '</article>';
+  }).join('');
+  if (openTask) {
+    const t = TASKS.find(x => x.id === openTask);
+    const card = $('.task[data-id="' + openTask + '"]');
+    if (t && card) { const ta = $('textarea.code', card); if (ta) enhance(ta, () => checkClick(t, card)); }
+  }
+}
+function taskBody(t) {
+  const code = store.code[t.id] !== undefined ? store.code[t.id] : t.starter;
+  const ex = t.tests[0];
+  return '<div class="task-b" id="tb' + t.id + '">' +
+    '<p class="stmt">' + esc(t.text) + '</p>' +
+    '<div class="io"><div><b>Кіріс деректері</b>' + esc(t.inp) + '</div><div><b>Нәтиже</b>' + esc(t.out) + '</div>' +
+    '<div><b>Мысал</b><pre style="margin:0;font:0.85rem var(--mono);white-space:pre-wrap">' + esc(ex.i) + '\n→ ' + esc(ex.o) + '</pre></div></div>' +
+    '<div class="box"><header><span>Шешіміңіз (main.py)</span><span class="kbd">Ctrl + Enter: тексеру</span></header>' +
+    '<textarea class="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Шешім коды" id="code' + t.id + '">' + esc(code) + '</textarea>' +
+    '<div class="actions"><button type="button" class="btn pri" data-check="' + t.id + '">Тексеру</button>' +
+    '<button type="button" class="btn sec" data-reset="' + t.id + '">Бастапқы код</button>' +
+    '<button type="button" class="btn sec" data-hint="' + t.id + '">Кеңес</button>' +
+    '<button type="button" class="btn sec" data-sol="' + t.id + '">Үлгі шешім</button></div></div>' +
+    '<div class="slot" data-slot="hint"></div><div class="slot" data-slot="res" aria-live="polite"></div><div class="slot" data-slot="sol"></div>' +
+    '<p class="muted">input() ішіне сұрау мәтінін жазбаңыз. Тексеру кезінде кіріс деректері автоматты беріледі, ал нәтиже күтілген жауаппен жолма-жол салыстырылады (жол соңындағы бос орындар ескерілмейді).</p></div>';
+}
+function checkClick(t, card) {
+  const ta = $('textarea.code', card);
+  const code = ta.value;
+  store.code[t.id] = code;
+  const rows = t.tests.map(c => {
+    const r = PyLite.run(code, { stdin: c.i + '\n', echo: false });
+    const got = norm(r.out);
+    return { i: c.i, exp: c.o, got, err: r.error, ok: !r.error && got === norm(c.o) };
+  });
+  const slot = $('[data-slot="res"]', card);
+  const first = rows[0].err;
+  const same = first && rows.every(r => r.err && r.err.msg === first.msg && r.err.type === first.type);
+  const okN = rows.filter(r => r.ok).length;
+  let h = '';
+  if (same && ['SyntaxError', 'IndentationError', 'NotSupported'].includes(first.type)) {
+    h = errHTML(first).replace('class="errbox"', 'class="errbox" style="margin:0"');
+  } else {
+    const all = okN === rows.length;
+    h = '<div class="verdict ' + (all ? 'good' : 'bad') + '">' + (all ? 'Керемет! Барлық ' + rows.length + ' тест өтті.' : okN + ' / ' + rows.length + ' тест өтті. Қателерді төменнен қараңыз.') + '</div><div class="results" style="margin-top:10px">' +
+      rows.map((r, k) => {
+        const got = r.err ? (r.err.type === 'LoopLimit' ? 'Цикл тоқтамады (шексіз цикл болуы мүмкін)' : esc(r.err.type) + ': ' + esc(r.err.msg)) : (r.got === '' ? '(бос)' : esc(r.got));
+        return '<div class="rrow ' + (r.ok ? 'pass' : 'fail') + '"><span class="k2">Тест ' + (k + 1) + (r.ok ? ' ✓' : ' ✗') + '</span><span></span>' +
+          '<span class="k2">Кіріс</span><pre>' + esc(r.i) + '</pre>' +
+          '<span class="k2">Күтілген</span><pre>' + (r.exp === '' ? '(бос)' : esc(r.exp)) + '</pre>' +
+          '<span class="k2">Сіздікі</span><pre>' + got + '</pre></div>';
+      }).join('') + '</div>';
+    if (all && !store.solved[t.id]) store.solved[t.id] = true;
+  }
+  slot.innerHTML = h;
+  save();
+  updateStats();
+  if (store.solved[t.id]) { card.dataset.done = '1'; $('.num', card).textContent = '✓'; }
+}
+function initTasks() {
+  $('#lvl').addEventListener('click', e => {
+    const b = e.target.closest('[data-lvl]');
+    if (!b) return;
+    taskFilter = b.dataset.lvl;
+    $$('#lvl .chip').forEach(c => c.setAttribute('aria-pressed', c === b ? 'true' : 'false'));
+    renderTasks();
+  });
+  $('#tasks').addEventListener('click', e => {
+    const card = e.target.closest('.task');
+    if (!card) return;
+    const id = +card.dataset.id, t = TASKS.find(x => x.id === id);
+    if (e.target.closest('[data-toggle]')) {
+      const ta = $('textarea.code', card);
+      if (ta) store.code[id] = ta.value;
+      openTask = openTask === id ? null : id;
+      renderTasks();
+      const c2 = $('.task[data-id="' + id + '"]');
+      if (openTask && c2) c2.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+    if (e.target.closest('[data-check]')) { checkClick(t, card); return; }
+    if (e.target.closest('[data-reset]')) {
+      delete store.code[id]; save();
+      $('textarea.code', card).value = t.starter;
+      $('[data-slot="res"]', card).innerHTML = '';
+      return;
+    }
+    if (e.target.closest('[data-hint]')) {
+      const s = $('[data-slot="hint"]', card);
+      s.innerHTML = s.innerHTML ? '' : '<div class="hintbox"><b>Кеңес.</b> ' + fmt(t.hint) + '</div>';
+      return;
+    }
+    if (e.target.closest('[data-sol]')) {
+      const s = $('[data-slot="sol"]', card);
+      s.innerHTML = s.innerHTML ? '' : '<p class="muted" style="margin-bottom:6px">Алдымен өзіңіз шешіп көріңіз. Үлгі шешім:</p>' + codeBlock(t.solution, t.tests[0].i);
+      return;
+    }
+  });
+  renderTasks();
+}
+
+/* ---------- Тест ---------- */
+const QUIZ = [
+  { q: 'Python-да for циклінің параметрлерін (аралығын) беру үшін қай функция қолданылады?', o: ['`range()`', '`input()`', '`print()`', '`len()`'], a: 0, e: '`for` операторы `range()` функциясымен бірге қолданылып, цикл параметрінің мәндер аралығын береді.' },
+  { q: '`for i in range(5)` циклінде i қандай мәндерді қабылдайды?', o: ['1, 2, 3, 4, 5', '0, 1, 2, 3, 4', '0, 1, 2, 3, 4, 5', '1, 2, 3, 4'], a: 1, e: 'Бір параметр көрсетілсе, санау 0-ден басталады, ал соңғы мән (5) қосылмайды.' },
+  { q: '`range(1, 11, 2)` қандай мәндерді береді?', o: ['1 3 5 7 9', '1 3 5 7 9 11', '2 4 6 8 10', '1 2 3 4 5 6 7 8 9 10'], a: 0, e: 'Үшінші параметр — қадам. 1-ден бастап 2 қадаммен жүріп, 11-ге жетпей тоқтайды.' },
+  { q: 'Бағдарлама экранға не шығарады?', code: 'for i in range(3, 3):\n    print(i)\n', o: ['3', '0', 'Ештеңе шығармайды', 'Қате шығады'], a: 2, e: 'Бірінші параметр екіншіге тең болса, цикл денесі бір рет те орындалмайды.' },
+  { q: '`range(10, 0, -1)` арқылы алынған мәндердің соңғысы қандай?', o: ['0', '1', '10', '-1'], a: 1, e: 'Соңғы мән (0) қосылмайды, сондықтан кему ретімен 10-нан 1-ге дейін барады.' },
+  { q: '`for i in range(2, 12, 3)` циклінің денесі неше рет орындалады?', o: ['3', '4', '5', '10'], a: 1, e: 'i мәндері: 2, 5, 8, 11. Барлығы 4 рет.' },
+  { q: 'Итерация дегеніміз не?', o: ['Циклдің бастапқы мәні', 'Цикл денесінің бір рет орындалуы', 'Цикл параметрінің аты', 'Шарттың жалған болуы'], a: 1, e: 'Цикл денесінің әрбір орындалуы итерация деп аталады.' },
+  { q: '`print(s)` қандай мән шығарады?', code: 's = 0\nfor i in range(1, 5):\n    s += i\nprint(s)\n', o: ['5', '10', '15', '4'], a: 1, e: 'i = 1, 2, 3, 4. Қосынды 1 + 2 + 3 + 4 = 10. `range(1, 5)` 5-ті қоспайды.' },
+  { q: 'Бағдарлама нәтижесі қандай?', code: 'for ch in "Kaz":\n    print(ch)\n', o: ['Kaz (бір жолда)', 'K, a, z (әрқайсысы жаңа жолда)', '3', 'Қате шығады'], a: 1, e: '`for` жолдың әр символын бір-бірден алады, `print` әрқайсысын жаңа жолға шығарады.' },
+  { q: 'Ішкі цикл денесі (`c += 1`) неше рет орындалады?', code: 'c = 0\nfor i in range(1, 4):\n    for j in range(1, 3):\n        c += 1\nprint(c)\n', o: ['3', '2', '5', '6'], a: 3, e: 'Сыртқы цикл 3 рет, әр қайталануда ішкі цикл 2 рет орындалады: 3 · 2 = 6.' },
+  { q: 'Бағдарлама нәтижесі қандай?', code: "for i in range(1, 6):\n    if i % 2 == 0:\n        continue\n    print(i, end=' ')\n", o: ['1 3 5', '2 4', '1 2 3 4 5', '5'], a: 0, e: '`continue` жұп сандарда қалған командаларды өткізіп, келесі итерацияға өтеді, сондықтан тек тақ сандар шығады.' },
+  { q: 'Бағдарлама нәтижесі қандай?', code: "for i in range(1, 10):\n    if i * i > 20:\n        break\n    print(i, end=' ')\n", o: ['1 2 3 4', '1 2 3 4 5', '5', '1 2 3'], a: 0, e: 'i = 5 болғанда 5 · 5 = 25 > 20, `break` цикл жұмысын тоқтатады.' },
+  { q: 'for циклімен жазылған `else` блогы қашан орындалады?', o: ['Әр итерациядан кейін', 'Цикл break-сіз толық аяқталғанда', 'Цикл break арқылы тоқтағанда', 'Ешқашан орындалмайды'], a: 1, e: '`else` блогы цикл `break`-сіз, қалыпты жағдайда аяқталғанда ғана орындалады.' },
+  { q: 'Бағдарлама экранға не шығарады?', code: "for i in range(1, 4):\n    if i == 2:\n        break\nelse:\n    print('A')\nprint('B')\n", o: ['A', 'B', 'A және B', 'Ештеңе шықпайды'], a: 1, e: 'i = 2 болғанда `break` жұмыс істейді, сондықтан `else` орындалмайды. Тек циклден кейінгі `print(\'B\')` жұмыс істейді.' },
+  { q: 'Python-да шексіз циклді тоқтату үшін қай пернелер тіркесімі қолданылады?', o: ['Ctrl + C', 'Ctrl + V', 'Ctrl + Z', 'Alt + F4'], a: 0, e: 'Шексіз цикл кезінде бағдарламаны тоқтату үшін Ctrl + C бір мезгілде басылады.' },
+  { q: 'Қай жазу 1-ден N-ге дейінгі сандарды (N-ді қоса) береді?', o: ['`range(1, N)`', '`range(1, N + 1)`', '`range(N)`', '`range(0, N, 1)`'], a: 1, e: '`range` соңғы мәнді қоспайды, сондықтан N-ді қосу үшін екінші параметр N + 1 болуы керек.' }
+];
+const qs = { order: [], idx: 0, score: 0, answered: false, wrong: [] };
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function quizStart() {
+  qs.order = QUIZ.map((q, i) => ({ i, opts: shuffle(q.o.map((t, k) => ({ t, ok: k === q.a }))) }));
+  qs.idx = 0; qs.score = 0; qs.answered = false; qs.wrong = [];
+  quizDraw();
+}
+function quizDraw() {
+  const root = $('#quiz');
+  const L = ['A', 'B', 'C', 'D'];
+  if (qs.idx >= QUIZ.length) {
+    if (qs.score > (store.quizBest || 0)) { store.quizBest = qs.score; save(); updateStats(); }
+    const pct = qs.score / QUIZ.length;
+    const msg = pct >= 0.9 ? 'Өте жақсы, сабаққа дайынсыз.' : pct >= 0.6 ? 'Жақсы нәтиже. Қателерді қайталап шығыңыз.' : 'Конспектті қайта оқып, есептерді шешіп көріңіз.';
+    root.innerHTML = '<div class="qcard"><div class="kicker">Нәтиже</div><div class="score" style="margin-top:8px">' + qs.score + '<small> / ' + QUIZ.length + '</small></div><p style="margin-top:10px">' + msg + '</p>' +
+      (qs.wrong.length ? '<h3 style="margin-top:20px;font-size:1.05rem">Қайталайтын сұрақтар</h3><div class="review">' + qs.wrong.map(i => '<div><b>' + fmt(QUIZ[i].q) + '</b><br>' + fmt(QUIZ[i].e) + '</div>').join('') + '</div>' : '') +
+      '<div class="qfoot"><button type="button" class="btn pri" id="q-again">Қайта тапсыру</button></div></div>';
+    $('#q-again').addEventListener('click', quizStart);
+    return;
+  }
+  const item = qs.order[qs.idx], q = QUIZ[item.i];
+  root.innerHTML = '<div class="qmeta"><span>Сұрақ ' + (qs.idx + 1) + ' / ' + QUIZ.length + '</span><span>Ұпай: ' + qs.score + '</span></div>' +
+    '<div class="qbar"><i style="width:' + (qs.idx / QUIZ.length * 100) + '%"></i></div>' +
+    '<div class="qcard"><div class="qtext">' + fmt(q.q) + '</div>' + (q.code ? codeBlock(q.code, '', true) : '') +
+    '<div class="opts">' + item.opts.map((o, k) => '<button type="button" class="opt" data-k="' + k + '"><span class="L">' + L[k] + '</span><span>' + fmt(o.t) + '</span></button>').join('') + '</div>' +
+    '<div id="q-ex"></div><div class="qfoot"><button type="button" class="btn pri" id="q-next" hidden>' + (qs.idx === QUIZ.length - 1 ? 'Нәтижені көру' : 'Келесі сұрақ') + '</button></div></div>';
+  qs.answered = false;
+  $$('#quiz .opt').forEach(b => b.addEventListener('click', () => {
+    if (qs.answered) return;
+    qs.answered = true;
+    const k = +b.dataset.k, good = item.opts[k].ok;
+    if (good) qs.score++; else qs.wrong.push(item.i);
+    $$('#quiz .opt').forEach((x, j) => { x.disabled = true; if (item.opts[j].ok) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
+    $('#q-ex').innerHTML = '<div class="expl"><b>' + (good ? 'Дұрыс.' : 'Қате.') + '</b> ' + fmt(q.e) + '</div>';
+    const nx = $('#q-next'); nx.hidden = false; nx.focus();
+    nx.addEventListener('click', () => { qs.idx++; quizDraw(); window.scrollTo({ top: $('#quiz').offsetTop - 120 }); });
+  }));
+}
+
+/* ---------- Табтар ---------- */
+const TABS = ['konspekt', 'trenazher', 'esepter', 'test'];
+function showTab(id) {
+  if (!TABS.includes(id)) id = 'konspekt';
+  TABS.forEach(t => {
+    const sel = t === id;
+    $('#tab-' + t).setAttribute('aria-selected', sel ? 'true' : 'false');
+    $('#p-' + t).hidden = !sel;
+  });
+  if (location.hash.slice(1) !== id) { try { location.hash = id; } catch (e) { /* ештеңе */ } }
+  const cur = $('#tab-' + id);
+  if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) { /* ештеңе */ } }
+  window.scrollTo(0, 0);
+}
+function updateStats() {
+  const n = Object.keys(store.solved).filter(k => TASKS.some(t => String(t.id) === k)).length;
+  $('#st-tasks').textContent = n + '/' + TASKS.length;
+  $('#st-quiz').textContent = (store.quizBest || 0) + '/' + QUIZ.length;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderTheory();
+  initTrainer();
+  initTasks();
+  quizStart();
+  updateStats();
+  $$('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (TABS.includes(h)) showTab(h); });
+  document.addEventListener('click', e => {
+    const g = e.target.closest('[data-goto]');
+    if (g) { const el = document.getElementById(g.dataset.goto); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    const o = e.target.closest('[data-open]');
+    if (o) window.openInTrainer(decodeURIComponent(o.dataset.open), decodeURIComponent(o.dataset.stdin || ''));
+  });
+  $('#theme').addEventListener('click', () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+  });
+  const h = location.hash.slice(1);
+  showTab(TABS.includes(h) ? h : 'konspekt');
+});
+})();
+</script>
+
+</body></html>
